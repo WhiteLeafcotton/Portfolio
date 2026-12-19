@@ -1,3 +1,4 @@
+
 :root {
   color-scheme: light only;
 }
@@ -180,7 +181,7 @@ body {
   cursor: default;
 }
 
-/* Locked Single-Card Slider */
+/* One-Card-at-a-Time Slider */
 .carousel-viewport {
   flex: 1 1 auto;
   min-height: 0;
@@ -197,7 +198,7 @@ body {
   height: 100%;
   width: 100%;
   min-width: 0;
-  overflow: hidden;
+  overflow: visible;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
