@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light only" />
   <title>CAPITAL &amp; ASSETS — LEDGER</title>
-  <link rel="stylesheet" href="./styles.css?v=15" />
+  <link rel="stylesheet" href="./styles.css?v=20" />
 </head>
 <body>
   <div class="app">
@@ -39,11 +39,12 @@
 
         <div class="carousel-viewport" aria-label="Real Estate Carousel">
           <div class="carousel-track" id="reTrack">
+            <!-- Slide 01: Overview -->
             <aside class="slide overview-slide" aria-label="Real Estate Overview">
               <div class="slide-body">
                 <div class="card-top">
                   <span class="meta">PORTFOLIO</span>
-                  <span class="meta">OVERVIEW &middot; MOCK DATA</span>
+                  <span class="meta">OVERVIEW &middot; MOCK BALANCES</span>
                 </div>
                 <h3 class="card-title">REAL ESTATE</h3>
                 <div class="card-sub">04 TOTAL SLOTS &middot; ESCROW-AWARE LEDGER</div>
@@ -70,7 +71,7 @@
 
                   <div class="overview-notes">
                     <span class="meta">ALLOCATION &amp; POST-PAYOFF</span>
-                    <p>Milwaukee (P-01) and Brooklyn (P-02, Tried Stone LLC) are active. Mortgage P&amp;I is shown in the top metric; below tracks balances and HOA, electric, Kings County tax, and hazard so payoff flips cleanly.</p>
+                    <p>Milwaukee (P-01) and Brooklyn (P-02, Tried Stone LLC) are active. Mortgage P&amp;I is captured in the top obligation total; Kings County tax and hazard insurance stay visible under escrow so post-payoff direct costs are already modeled.</p>
                   </div>
                 </div>
               </div>
@@ -238,244 +239,246 @@
   </div>
 
   <script>
-    const properties = [
-      {
-        id: "mke-01",
-        code: "P-01",
-        title: "MILWAUKEE",
-        location: "MILWAUKEE, WI \u00b7 MOCK",
-        status: "ACTIVE",
-        valuation: "$185,000",
-        mortgageBalance: 0,
-        mortgagePmt: 0,
-        obligations: []
-      },
-      {
-        id: "bk-01",
-        code: "P-02",
-        title: "BROOKLYN",
-        location: "1019 VAN SICLEN AVE, BLDG 9, UNIT 6A \u00b7 KINGS COUNTY, NY \u00b7 427 SF",
-        status: "OWNED \u00b7 MORTGAGED",
-        valuation: "$298,079 PROJ.",
-        mortgageBalance: 228687,
-        mortgagePmt: 1741,
-        hoaMonthly: 420,
-        electricMonthly: 115,
-        taxAnnual: 2520,
-        hazardAnnual: 1140,
-        payoffToggle: true,
-        obligations: [
-          { label: "MORTGAGE BAL (UWM / #7253)", balance: "$228,687", note: "6.999% \u00b7 30-YR", mode: "mortgage" },
-          { label: "HOA BAL (CLICKPAY \u00b7 MOCK)", balance: "$840 DUE", note: "$420/MO", mode: "direct" },
-          { label: "ELECTRIC BAL (METERY \u00b7 MOCK)", balance: "$345 ARREARS", note: "$115/MO", mode: "direct" },
-          { label: "ESCROW RES. (KINGS CO. TAX \u00b7 MOCK)", balance: "$1,260 HELD", note: "$2,520/YR \u00b7 VIA ESCROW", mode: "escrow" },
-          { label: "ESCROW RES. (HAZARD INS. \u00b7 MOCK)", balance: "$570 HELD", note: "$1,140/YR \u00b7 VIA ESCROW", mode: "escrow" },
-          { label: "2025 CONDO LIEN / DOCS", balance: "DISPUTE OPEN", note: "TRIED STONE LLC", mode: "meta" }
-        ]
-      },
-      {
-        id: "tbd-03",
-        code: "P-03",
-        title: "COMING SOON",
-        location: "LOCATION TBD",
-        status: "COMING SOON",
-        valuation: "\u2014",
-        mortgageBalance: 0,
-        mortgagePmt: 0,
-        obligations: []
-      },
-      {
-        id: "tbd-04",
-        code: "P-04",
-        title: "COMING SOON",
-        location: "LOCATION TBD",
-        status: "COMING SOON",
-        valuation: "\u2014",
-        mortgageBalance: 0,
-        mortgagePmt: 0,
-        obligations: []
+    (function () {
+      const properties = [
+        {
+          id: "mke-01",
+          code: "P-01",
+          title: "MILWAUKEE",
+          location: "MILWAUKEE, WI \u00b7 ACTIVE SLOT",
+          status: "ACTIVE",
+          valuation: "VERIFY COMP",
+          obligations: [
+            { label: "OWNERSHIP STATUS", value: "ACTIVE", note: "MKE MARKET" },
+            { label: "DIRECT OBLIGATIONS", value: "PENDING", note: "ADD STATEMENT" }
+          ]
+        },
+        {
+          id: "bk-01",
+          code: "P-02",
+          title: "BROOKLYN",
+          location: "1019 VAN SICLEN AVE, BLDG 9, UNIT 6A \u00b7 KINGS COUNTY, NY \u00b7 427 SF",
+          status: "OWNED \u00b7 MORTGAGED",
+          valuation: "$298,079 PROJ.",
+          mortgageBalance: 228687,
+          mortgagePmt: 1741,
+          hoaMonthly: 420,
+          electricMonthly: 115,
+          taxAnnual: 2520,
+          hazardAnnual: 1140,
+          payoffToggle: true,
+          obligations: [
+            { label: "MORTGAGE BAL (UWM / #7253)", value: "$228,687", note: "6.999% \u00b7 30-YR", mode: "mortgage" },
+            { label: "HOA BAL (CLICKPAY \u00b7 MOCK)", value: "$840 DUE", note: "$420/MO", mode: "direct" },
+            { label: "ELECTRIC BAL (METERY \u00b7 MOCK)", value: "$345 ARREARS", note: "$115/MO", mode: "direct" },
+            { label: "ESCROW RES. (KINGS CO. TAX \u00b7 MOCK)", value: "$1,260 HELD", note: "$2,520/YR \u00b7 VIA ESCROW", mode: "escrow" },
+            { label: "ESCROW RES. (HAZARD INS. \u00b7 MOCK)", value: "$570 HELD", note: "$1,140/YR \u00b7 VIA ESCROW", mode: "escrow" },
+            { label: "2025 CONDO LIEN / ENTITY", value: "DISPUTE OPEN", note: "TRIED STONE LLC", mode: "meta" }
+          ]
+        },
+        {
+          id: "tbd-03",
+          code: "P-03",
+          title: "COMING SOON",
+          location: "LOCATION TBD \u00b7 ACQUISITION SLOT",
+          status: "COMING SOON",
+          valuation: "\u2014",
+          obligations: [
+            { label: "TARGET MARKET", value: "TBD", note: "UNDERWRITING" },
+            { label: "RESERVE ALLOCATION", value: "PENDING", note: "SLOT P-03" }
+          ]
+        },
+        {
+          id: "tbd-04",
+          code: "P-04",
+          title: "COMING SOON",
+          location: "LOCATION TBD \u00b7 ACQUISITION SLOT",
+          status: "COMING SOON",
+          valuation: "\u2014",
+          obligations: [
+            { label: "TARGET MARKET", value: "TBD", note: "UNDERWRITING" },
+            { label: "RESERVE ALLOCATION", value: "PENDING", note: "SLOT P-04" }
+          ]
+        }
+      ];
+
+      const track = document.getElementById("reTrack");
+      const counter = document.getElementById("reCounter");
+      const prevBtn = document.getElementById("rePrev");
+      const nextBtn = document.getElementById("reNext");
+      const monthlyTotalEl = document.getElementById("reTotalMonthly");
+      const debtTotalEl = document.getElementById("reTotalDebt");
+      const statusEl = document.getElementById("saveStatus");
+      const tabs = document.querySelectorAll(".tab");
+      const panels = document.querySelectorAll(".panel");
+      let saveTimer;
+
+      const fmtMoney = (n) => "$" + Math.round(n).toLocaleString();
+
+      function flashSaved() {
+        if (!statusEl) return;
+        statusEl.classList.add("is-visible");
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => statusEl.classList.remove("is-visible"), 1500);
       }
-    ];
 
-    const track = document.getElementById("reTrack");
-    const counter = document.getElementById("reCounter");
-    const prevBtn = document.getElementById("rePrev");
-    const nextBtn = document.getElementById("reNext");
-    const monthlyTotalEl = document.getElementById("reTotalMonthly");
-    const debtTotalEl = document.getElementById("reTotalDebt");
-    const statusEl = document.getElementById("saveStatus");
-    const tabs = document.querySelectorAll(".tab");
-    const panels = document.querySelectorAll(".panel");
-    let timer;
+      const bk = properties.find((p) => p.id === "bk-01");
+      const bkEscrowMo = ((bk.taxAnnual || 0) + (bk.hazardAnnual || 0)) / 12;
+      const bkCurrentMo = (bk.mortgagePmt || 0) + (bk.hoaMonthly || 0) + (bk.electricMonthly || 0) + bkEscrowMo;
+      const bkPayoffMo = (bk.hoaMonthly || 0) + (bk.electricMonthly || 0) + bkEscrowMo;
 
-    function fmtMoney(n) {
-      return "$" + Math.round(n).toLocaleString();
-    }
+      if (debtTotalEl) debtTotalEl.textContent = fmtMoney(bk.mortgageBalance || 0);
+      if (monthlyTotalEl) monthlyTotalEl.textContent = fmtMoney(bkCurrentMo) + "/MO";
 
-    function flashSaved() {
-      if (!statusEl) return;
-      statusEl.classList.add("is-visible");
-      clearTimeout(timer);
-      timer = setTimeout(() => statusEl.classList.remove("is-visible"), 1500);
-    }
+      function readPayoff(id) {
+        try {
+          return localStorage.getItem("prop_payoff_" + id) === "true";
+        } catch (_) {
+          return false;
+        }
+      }
 
-    const bk = properties.find((p) => p.id === "bk-01");
-    const bkEscrowMo = ((bk.taxAnnual || 0) + (bk.hazardAnnual || 0)) / 12;
-    const bkCurrentMo = (bk.mortgagePmt || 0) + (bk.hoaMonthly || 0) + (bk.electricMonthly || 0) + bkEscrowMo;
-    const bkPayoffMo = (bk.hoaMonthly || 0) + (bk.electricMonthly || 0) + bkEscrowMo;
+      function writePayoff(id, val) {
+        try {
+          localStorage.setItem("prop_payoff_" + id, String(val));
+        } catch (_) {}
+      }
 
-    if (debtTotalEl) debtTotalEl.textContent = fmtMoney(bk.mortgageBalance || 0);
-    if (monthlyTotalEl) monthlyTotalEl.textContent = fmtMoney(bkCurrentMo) + "/MO";
+      function renderObligations(prop, paidOff) {
+        if (!Array.isArray(prop.obligations) || prop.obligations.length === 0) return "";
+        const rows = prop.obligations.map((item) => {
+          let mode = item.mode || "meta";
+          let value = item.value;
+          let note = item.note;
 
-    function renderObligations(prop, paidOff) {
-      if (!prop.obligations || prop.obligations.length === 0) return "";
-      const rows = prop.obligations
-        .map((item) => {
-          let rowMode = item.mode;
-          let balanceText = item.balance;
-          let noteText = item.note;
-
-          if (paidOff) {
-            if (item.mode === "mortgage") {
-              rowMode = "paid-off";
-              balanceText = "$0";
-              noteText = "PAID OFF";
-            } else if (item.mode === "escrow") {
-              rowMode = "direct-promoted";
-              noteText = noteText.replace("VIA ESCROW", "DIRECT ANNUAL");
-            }
+          if (paidOff && item.mode === "mortgage") {
+            mode = "paid-off";
+            value = "$0";
+            note = "PAID OFF";
+          } else if (paidOff && item.mode === "escrow") {
+            mode = "direct-promoted";
+            note = note.replace("VIA ESCROW", "DIRECT ANNUAL");
           }
 
           return `
-            <div class="ledger-row" data-mode="${rowMode}">
+            <div class="ledger-row" data-mode="${mode}">
               <dt class="meta">${item.label}</dt>
               <dd>
-                <span class="ledger-amt">${balanceText}</span>
-                <span class="meta">${noteText}</span>
+                <span class="ledger-amt">${value}</span>
+                <span class="meta">${note}</span>
               </dd>
             </div>
           `;
-        })
-        .join("");
-      return `<dl class="card-ledger">${rows}</dl>`;
-    }
+        }).join("");
 
-    properties.forEach((prop) => {
-      let savedPayoff = false;
-      try {
-        savedPayoff = localStorage.getItem("prop_payoff_" + prop.id) === "true";
-      } catch (_) {}
-
-      const card = document.createElement("article");
-      card.className = "slide prop-card" + (prop.status === "COMING SOON" ? " is-pending" : "");
-
-      const isBrooklyn = prop.id === "bk-01";
-      const monthlyMetric = isBrooklyn
-        ? (savedPayoff ? fmtMoney(bkPayoffMo) + "/MO (NO MTG)" : fmtMoney(bkCurrentMo) + "/MO (MTG+HOA+ELEC+ESC)")
-        : "\u2014";
-
-      const toggleHtml = prop.payoffToggle
-        ? `
-          <div class="payoff-bar">
-            <span class="meta">MODE</span>
-            <button type="button" class="step-btn payoff-toggle" data-prop-id="${prop.id}" aria-pressed="${savedPayoff}">
-              ${savedPayoff ? "POST-PAYOFF (DIRECT)" : "CURRENT (ESCROWED)"}
-            </button>
-          </div>
-        `
-        : "";
-
-      card.innerHTML = `
-        <div class="slide-body">
-          <div class="card-top">
-            <span class="meta">${prop.code}</span>
-            <span class="meta">${prop.status}</span>
-          </div>
-          <h3 class="card-title">${prop.title}</h3>
-          <div class="card-sub">${prop.location}</div>
-          ${toggleHtml}
-          <dl class="card-metrics">
-            <div>
-              <dt class="meta">VALUATION</dt>
-              <dd>${prop.valuation}</dd>
-            </div>
-            <div>
-              <dt class="meta">MONTHLY OBLIGATION</dt>
-              <dd class="js-monthly-metric">${monthlyMetric}</dd>
-            </div>
-          </dl>
-          <div class="ledger-slot">${renderObligations(prop, savedPayoff)}</div>
-        </div>
-      `;
-
-      const toggleBtn = card.querySelector(".payoff-toggle");
-      if (toggleBtn && isBrooklyn) {
-        toggleBtn.addEventListener("click", () => {
-          const nextState = toggleBtn.getAttribute("aria-pressed") !== "true";
-          try {
-            localStorage.setItem("prop_payoff_" + prop.id, String(nextState));
-          } catch (_) {}
-          toggleBtn.setAttribute("aria-pressed", String(nextState));
-          toggleBtn.textContent = nextState ? "POST-PAYOFF (DIRECT)" : "CURRENT (ESCROWED)";
-          card.querySelector(".js-monthly-metric").textContent = nextState
-            ? fmtMoney(bkPayoffMo) + "/MO (NO MTG)"
-            : fmtMoney(bkCurrentMo) + "/MO (MTG+HOA+ELEC+ESC)";
-          card.querySelector(".ledger-slot").innerHTML = renderObligations(prop, nextState);
-          flashSaved();
-        });
+        return `<dl class="card-ledger">${rows}</dl>`;
       }
 
-      track.appendChild(card);
-    });
+      properties.forEach((prop) => {
+        const paidOff = prop.payoffToggle ? readPayoff(prop.id) : false;
+        const card = document.createElement("article");
+        card.className = "slide prop-card" + (prop.status === "COMING SOON" ? " is-pending" : "");
 
-    const slides = () => Array.from(track.querySelectorAll(".slide"));
-    let activeIndex = 0;
+        const monthlyMetric = prop.id === "bk-01"
+          ? (paidOff ? fmtMoney(bkPayoffMo) + "/MO (NO MTG)" : fmtMoney(bkCurrentMo) + "/MO (MTG+HOA+ELEC+ESC)")
+          : "\u2014";
 
-    function goToSlide(idx) {
-      const list = slides();
-      activeIndex = Math.max(0, Math.min(list.length - 1, idx));
-      track.style.transform = `translateX(-${activeIndex * 100}%)`;
+        const toggleHtml = prop.payoffToggle
+          ? `
+            <div class="payoff-bar">
+              <span class="meta">MODE</span>
+              <button type="button" class="step-btn payoff-toggle" aria-pressed="${paidOff}">
+                ${paidOff ? "POST-PAYOFF (DIRECT)" : "CURRENT (ESCROWED)"}
+              </button>
+            </div>
+          `
+          : "";
 
-      const total = String(list.length).padStart(2, "0");
-      const current = String(activeIndex + 1).padStart(2, "0");
-      counter.textContent = `${current} / ${total}`;
-      prevBtn.disabled = activeIndex === 0;
-      nextBtn.disabled = activeIndex === list.length - 1;
-    }
+        card.innerHTML = `
+          <div class="slide-body">
+            <div class="card-top">
+              <span class="meta">${prop.code}</span>
+              <span class="meta">${prop.status}</span>
+            </div>
+            <h3 class="card-title">${prop.title}</h3>
+            <div class="card-sub">${prop.location}</div>
+            ${toggleHtml}
+            <dl class="card-metrics">
+              <div>
+                <dt class="meta">VALUATION</dt>
+                <dd>${prop.valuation}</dd>
+              </div>
+              <div>
+                <dt class="meta">MONTHLY OBLIGATION</dt>
+                <dd class="js-monthly-metric">${monthlyMetric}</dd>
+              </div>
+            </dl>
+            <div class="ledger-slot">${renderObligations(prop, paidOff)}</div>
+          </div>
+        `;
 
-    prevBtn.addEventListener("click", () => goToSlide(activeIndex - 1));
-    nextBtn.addEventListener("click", () => goToSlide(activeIndex + 1));
+        const toggleBtn = card.querySelector(".payoff-toggle");
+        if (toggleBtn && prop.id === "bk-01") {
+          toggleBtn.addEventListener("click", () => {
+            const nextState = toggleBtn.getAttribute("aria-pressed") !== "true";
+            writePayoff(prop.id, nextState);
+            toggleBtn.setAttribute("aria-pressed", String(nextState));
+            toggleBtn.textContent = nextState ? "POST-PAYOFF (DIRECT)" : "CURRENT (ESCROWED)";
+            card.querySelector(".js-monthly-metric").textContent = nextState
+              ? fmtMoney(bkPayoffMo) + "/MO (NO MTG)"
+              : fmtMoney(bkCurrentMo) + "/MO (MTG+HOA+ELEC+ESC)";
+            card.querySelector(".ledger-slot").innerHTML = renderObligations(prop, nextState);
+            flashSaved();
+          });
+        }
 
-    let touchStartX = 0;
-    track.addEventListener("touchstart", (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-    track.addEventListener("touchend", (e) => {
-      const diff = touchStartX - e.changedTouches[0].screenX;
-      if (Math.abs(diff) > 50) {
-        goToSlide(activeIndex + (diff > 0 ? 1 : -1));
+        track.appendChild(card);
+      });
+
+      const slides = () => Array.from(track.querySelectorAll(".slide"));
+      let activeIndex = 0;
+
+      function goToSlide(idx) {
+        const list = slides();
+        activeIndex = Math.max(0, Math.min(list.length - 1, idx));
+        track.style.transform = `translate3d(-${activeIndex * 100}%, 0, 0)`;
+        counter.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`;
+        prevBtn.disabled = activeIndex === 0;
+        nextBtn.disabled = activeIndex === list.length - 1;
       }
-    }, { passive: true });
 
-    goToSlide(0);
+      prevBtn.addEventListener("click", () => goToSlide(activeIndex - 1));
+      nextBtn.addEventListener("click", () => goToSlide(activeIndex + 1));
 
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const targetId = "panel-" + tab.dataset.tab;
+      let touchStartX = 0;
+      track.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      track.addEventListener("touchend", (e) => {
+        const diff = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 50) {
+          goToSlide(activeIndex + (diff > 0 ? 1 : -1));
+        }
+      }, { passive: true });
 
-        tabs.forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle("is-active", active);
-          t.setAttribute("aria-selected", active);
-        });
+      goToSlide(0);
 
-        panels.forEach((panel) => {
-          const active = panel.id === targetId;
-          panel.classList.toggle("is-active", active);
-          panel.hidden = !active;
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const targetId = "panel-" + tab.dataset.tab;
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle("is-active", active);
+            t.setAttribute("aria-selected", String(active));
+          });
+          panels.forEach((panel) => {
+            const active = panel.id === targetId;
+            panel.classList.toggle("is-active", active);
+            panel.hidden = !active;
+          });
         });
       });
-    });
+    })();
   </script>
 </body>
 </html>
