@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light only" />
   <title>CAPITAL &amp; ASSETS — LEDGER</title>
-  <link rel="stylesheet" href="./styles.css?v=5" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body>
   <div class="app">
@@ -33,16 +33,16 @@
           <span class="meta">02 ACTIVE / 02 COMING SOON — SCROLL CARDS &rarr;</span>
         </div>
 
-        <div class="re-layout">
-          <aside class="re-overview" aria-label="Real Estate Overview">
-            <div class="overview-top">
+        <div class="re-row" id="reRow" aria-label="Real Estate Overview and Properties">
+          <aside class="re-card re-overview" aria-label="Real Estate Overview">
+            <div class="card-top">
               <span class="meta">PORTFOLIO</span>
               <span class="meta">OVERVIEW</span>
             </div>
-            <h3 class="overview-title">REAL ESTATE</h3>
-            <div class="overview-sub">4 TOTAL SLOTS</div>
+            <h3 class="card-title">REAL ESTATE</h3>
+            <div class="card-sub">4 TOTAL SLOTS</div>
 
-            <dl class="overview-stats">
+            <dl class="card-stats">
               <div>
                 <dt class="meta">ACTIVE</dt>
                 <dd>02</dd>
@@ -61,13 +61,11 @@
               </div>
             </dl>
 
-            <div class="overview-notes">
+            <div class="overview-foot">
               <span class="meta">ALLOCATION</span>
               <p>Milwaukee, WI and Brooklyn, NY active; two acquisition slots reserved for upcoming deals.</p>
             </div>
           </aside>
-
-          <div class="property-rail" id="propertyRail" aria-label="Properties"></div>
         </div>
       </section>
 
@@ -272,7 +270,7 @@
       }
     ];
 
-    const rail = document.getElementById("propertyRail");
+    const reRow = document.getElementById("reRow");
     const rentTotalEl = document.getElementById("reTotalRent");
     const statusEl = document.getElementById("saveStatus");
     const tabs = document.querySelectorAll(".tab");
@@ -296,16 +294,16 @@
     properties.forEach((prop) => {
       const saved = localStorage.getItem("prop_note_" + prop.id) || "";
       const card = document.createElement("article");
-      card.className = "prop-card" + (prop.status !== "ACTIVE" ? " is-pending" : "");
+      card.className = "re-card prop-card" + (prop.status !== "ACTIVE" ? " is-pending" : "");
 
       card.innerHTML = `
-        <div class="prop-top">
+        <div class="card-top">
           <span class="meta">${prop.code}</span>
           <span class="meta">${prop.status}</span>
         </div>
-        <h3 class="prop-title">${prop.title}</h3>
-        <div class="prop-loc">${prop.location}</div>
-        <dl class="prop-metrics">
+        <h3 class="card-title">${prop.title}</h3>
+        <div class="card-sub">${prop.location}</div>
+        <dl class="card-metrics">
           <div>
             <dt class="meta">VALUATION</dt>
             <dd>${prop.valuation}</dd>
@@ -315,7 +313,7 @@
             <dd>${prop.rent}</dd>
           </div>
         </dl>
-        <div class="prop-notes">
+        <div class="card-notes">
           <label class="meta" for="note_${prop.id}">NOTES</label>
           <textarea id="note_${prop.id}" placeholder="${prop.placeholder}">${saved}</textarea>
         </div>
@@ -327,7 +325,7 @@
         flashSaved();
       });
 
-      rail.appendChild(card);
+      reRow.appendChild(card);
     });
 
     tabs.forEach((tab) => {
