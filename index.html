@@ -60,24 +60,24 @@
                     </div>
                     <div>
                       <dt class="meta">PORTFOLIO DEBT</dt>
-                      <dd id="reTotalDebt">$224,190</dd>
+                      <dd id="reTotalDebt">$228,687</dd>
                     </div>
                     <div>
-                      <dt class="meta">MODEL EXPENSE</dt>
-                      <dd id="reTotalRent">$353.43</dd>
+                      <dt class="meta">KNOWN MONTHLY PMT</dt>
+                      <dd id="reTotalRent">$1,741</dd>
                     </div>
                   </dl>
 
                   <div class="overview-notes">
                     <span class="meta">ALLOCATION &amp; POST-PAYOFF</span>
-                    <p>Milwaukee, WI (P-01) and Brooklyn, NY (P-02, Tried Stone LLC) are active; Kings County tax and hazard stay visible under escrow so post-payoff costs are already modeled.</p>
+                    <p>Milwaukee, WI (P-01) and Brooklyn, NY (P-02, Tried Stone LLC) are active. Brooklyn tracks the $228,687 noted balance ($224,190 orig. UWM / Nationstar #7253) and $1,741/mo obligation; HOA (ClickPay), electric (Metergy), Kings County tax, and hazard stay visible for payoff modeling.</p>
                   </div>
                 </div>
               </div>
 
               <div class="overview-foot">
                 <span class="meta">SLOTS</span>
-                <span>P-01 MILWAUKEE &middot; P-02 BROOKLYN (UWM ESCROW) &middot; P-03 TBD &middot; P-04 TBD</span>
+                <span>P-01 MILWAUKEE &middot; P-02 BROOKLYN (UWM/MR. COOPER #7253) &middot; P-03 TBD &middot; P-04 TBD</span>
               </div>
             </aside>
           </div>
@@ -249,10 +249,7 @@
         rent: "—",
         rentNumeric: null,
         mortgageNumeric: null,
-        ledgerLines: [
-          { label: "OWNERSHIP", value: "Active — verify loan terms" },
-          { label: "DIRECT BILLS", value: "Verify taxes, insurance & utilities" }
-        ],
+        obligations: [],
         placeholder: "Mortgage, lease, tax, maintenance..."
       },
       {
@@ -262,16 +259,56 @@
         location: "1019 VAN SICLEN AVE, BLDG 9, UNIT 6A · KINGS COUNTY, NY · 427 SF STUDIO",
         status: "OWNED · MORTGAGED",
         valuation: "$298,079 PROJ. ($249,100 PUR. 05/2023)",
-        rent: "$353.43/MO MODEL (6.62% CAP)",
-        rentNumeric: 353.43,
-        mortgageNumeric: 224190,
-        ledgerLines: [
-          { label: "ENTITY / LENDER", value: "Tried Stone LLC · UWM $224,190 (30-yr, 6.999%)" },
-          { label: "DIRECT BILLS", value: "HOA (ClickPay) · Electric (Metergy — check arrears/plan)" },
-          { label: "ESCROW (PAYOFF-READY)", value: "Kings County Tax (annual, via escrow) · Hazard Ins. (annual, via escrow)" },
-          { label: "RISK / DOCS", value: "2025 condo common-charges lien/dispute · Housing counselor ref" }
+        rent: "$1,741/MO NOTED PMT ($353.43 MODEL)",
+        rentNumeric: 1741,
+        mortgageNumeric: 228687,
+        mortgageOrigNumeric: 224190,
+        payoffToggle: true,
+        obligations: [
+          {
+            label: "UWM / NATIONSTAR (#7253)",
+            balance: "$228,687 noted ($224,190 orig., 6.999%, 30-yr)",
+            monthly: "$1,741/mo noted",
+            mode: "mortgage",
+            payoffText: "PAID OFF ($0/mo)"
+          },
+          {
+            label: "HOA / COMMON CHARGES (CLICKPAY)",
+            balance: "Verify statement",
+            monthly: "Verify monthly",
+            mode: "direct",
+            payoffText: "Direct monthly (verify statement)"
+          },
+          {
+            label: "ELECTRIC (METERY)",
+            balance: "Check arrears / plan",
+            monthly: "Verify monthly",
+            mode: "direct",
+            payoffText: "Direct monthly (check arrears/plan)"
+          },
+          {
+            label: "KINGS COUNTY TAX (ANNUAL)",
+            balance: "Verify bill",
+            monthly: "Via escrow",
+            mode: "escrow",
+            payoffText: "Direct annual / monthly reserve"
+          },
+          {
+            label: "HAZARD INSURANCE (ANNUAL)",
+            balance: "Verify policy",
+            monthly: "Via escrow",
+            mode: "escrow",
+            payoffText: "Direct annual / monthly reserve"
+          },
+          {
+            label: "COMPLIANCE / DISPUTE",
+            balance: "2025 condo lien note",
+            monthly: "Counselor ref",
+            mode: "meta",
+            payoffText: "Counselor ref"
+          }
         ],
-        placeholder: "Verify P&I, ClickPay HOA, Metergy balance, annual tax/hazard bills..."
+        placeholder: "Confirm Nationstar/UWM balance, $1,741 breakdown, ClickPay HOA, Metergy arrears, tax & hazard..."
       },
       {
         id: "tbd-03",
@@ -283,7 +320,7 @@
         rent: "—",
         rentNumeric: null,
         mortgageNumeric: null,
-        ledgerLines: [],
+        obligations: [],
         placeholder: "Target market, budget, underwriting..."
       },
       {
@@ -296,7 +333,7 @@
         rent: "—",
         rentNumeric: null,
         mortgageNumeric: null,
-        ledgerLines: [],
+        obligations: [],
         placeholder: "Target market, budget, underwriting..."
       }
     ];
@@ -323,7 +360,7 @@
       .filter((v) => typeof v === "number" && !Number.isNaN(v));
     if (numericRents.length > 0) {
       const sum = numericRents.reduce((a, b) => a + b, 0);
-      rentTotalEl.textContent = "$" + sum.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      rentTotalEl.textContent = "$" + sum.toLocaleString();
     }
 
     const numericDebt = properties
@@ -334,15 +371,49 @@
       debtTotalEl.textContent = "$" + debtSum.toLocaleString();
     }
 
+    function renderObligations(prop, paidOff) {
+      if (!prop.obligations || prop.obligations.length === 0) return "";
+      const rows = prop.obligations
+        .map((item) => {
+          let monthlyDisplay = item.monthly;
+          let tag = "";
+          if (paidOff) {
+            if (item.mode === "mortgage") {
+              monthlyDisplay = item.payoffText;
+              tag = " · PAID OFF";
+            } else if (item.mode === "escrow") {
+              monthlyDisplay = item.payoffText;
+              tag = " · DIRECT CASHFLOW";
+            }
+          } else if (item.mode === "escrow") {
+            tag = " · ESCROWED";
+          }
+          return `
+            <div class="ledger-row" data-mode="${item.mode}">
+              <dt class="meta">${item.label}${tag}</dt>
+              <dd>${item.balance} — <strong>${monthlyDisplay}</strong></dd>
+            </div>
+          `;
+        })
+        .join("");
+      return `<dl class="card-ledger">${rows}</dl>`;
+    }
+
     properties.forEach((prop) => {
       const saved = localStorage.getItem("prop_note_" + prop.id) || "";
+      const savedPayoff = localStorage.getItem("prop_payoff_" + prop.id) === "true";
       const card = document.createElement("article");
       card.className = "slide prop-card" + (prop.status === "COMING SOON" ? " is-pending" : "");
 
-      const ledgerHtml = prop.ledgerLines.length
-        ? `<dl class="card-ledger">${prop.ledgerLines
-            .map((line) => `<div><dt class="meta">${line.label}</dt><dd>${line.value}</dd></div>`)
-            .join("")}</dl>`
+      const toggleHtml = prop.payoffToggle
+        ? `
+          <div class="payoff-bar">
+            <span class="meta">VIEW MODE</span>
+            <button type="button" class="step-btn payoff-toggle" data-prop-id="${prop.id}" aria-pressed="${savedPayoff}">
+              ${savedPayoff ? "POST-PAYOFF (DIRECT)" : "CURRENT (ESCROWED)"}
+            </button>
+          </div>
+        `
         : "";
 
       card.innerHTML = `
@@ -353,23 +424,37 @@
           </div>
           <h3 class="card-title">${prop.title}</h3>
           <div class="card-sub">${prop.location}</div>
+          ${toggleHtml}
           <dl class="card-metrics">
             <div>
               <dt class="meta">VALUATION</dt>
               <dd>${prop.valuation}</dd>
             </div>
             <div>
-              <dt class="meta">MONTHLY EXPENSE / RENT</dt>
+              <dt class="meta">MONTHLY OBLIGATION</dt>
               <dd>${prop.rent}</dd>
             </div>
           </dl>
-          ${ledgerHtml}
+          <div class="ledger-slot">${renderObligations(prop, savedPayoff)}</div>
         </div>
         <div class="card-notes">
           <label class="meta" for="note_${prop.id}">NOTES</label>
           <textarea id="note_${prop.id}" placeholder="${prop.placeholder}">${saved}</textarea>
         </div>
       `;
+
+      const toggleBtn = card.querySelector(".payoff-toggle");
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+          const nextState = toggleBtn.getAttribute("aria-pressed") !== "true";
+          localStorage.setItem("prop_payoff_" + prop.id, String(nextState));
+          toggleBtn.setAttribute("aria-pressed", String(nextState));
+          toggleBtn.textContent = nextState ? "POST-PAYOFF (DIRECT)" : "CURRENT (ESCROWED)";
+          const slot = card.querySelector(".ledger-slot");
+          slot.innerHTML = renderObligations(prop, nextState);
+          flashSaved();
+        });
+      }
 
       const area = card.querySelector("textarea");
       area.addEventListener("input", (e) => {
