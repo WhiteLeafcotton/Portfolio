@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light only" />
   <title>CAPITAL &amp; ASSETS — LEDGER</title>
-  <link rel="stylesheet" href="./styles.css?v=11" />
+  <link rel="stylesheet" href="./styles.css?v=13" />
 </head>
 <body>
   <div class="app">
@@ -43,7 +43,7 @@
               <div class="slide-body">
                 <div class="card-top">
                   <span class="meta">PORTFOLIO</span>
-                  <span class="meta">OVERVIEW</span>
+                  <span class="meta">OVERVIEW &middot; MOCK DATA</span>
                 </div>
                 <h3 class="card-title">REAL ESTATE</h3>
                 <div class="card-sub">04 TOTAL SLOTS &middot; ESCROW-AWARE LEDGER</div>
@@ -59,18 +59,18 @@
                       <dd>02</dd>
                     </div>
                     <div>
-                      <dt class="meta">PORTFOLIO DEBT</dt>
+                      <dt class="meta">MORTGAGE BAL</dt>
                       <dd id="reTotalDebt">$228,687</dd>
                     </div>
                     <div>
-                      <dt class="meta">KNOWN MONTHLY PMT</dt>
-                      <dd id="reTotalRent">$1,741</dd>
+                      <dt class="meta">MONTHLY TOTAL</dt>
+                      <dd id="reTotalMonthly">$2,486/MO</dd>
                     </div>
                   </dl>
 
                   <div class="overview-notes">
                     <span class="meta">ALLOCATION &amp; POST-PAYOFF</span>
-                    <p>Milwaukee, WI (P-01) and Brooklyn, NY (P-02, Tried Stone LLC) are active. Brooklyn tracks the $228,687 noted balance ($224,190 orig. UWM / Nationstar #7253) and $1,741/mo obligation; HOA (ClickPay), electric (Metergy), Kings County tax, and hazard stay visible for payoff modeling.</p>
+                    <p>Milwaukee (P-01) and Brooklyn (P-02, Tried Stone LLC) are active. Mortgage P&amp;I is shown in the top metric; below tracks balances and HOA, electric, Kings County tax, and hazard so payoff flips cleanly.</p>
                   </div>
                 </div>
               </div>
@@ -243,72 +243,65 @@
         id: "mke-01",
         code: "P-01",
         title: "MILWAUKEE",
-        location: "MILWAUKEE, WI",
+        location: "MILWAUKEE, WI · MOCK",
         status: "ACTIVE",
-        valuation: "—",
-        rent: "—",
-        rentNumeric: null,
-        mortgageNumeric: null,
-        obligations: [],
-        placeholder: "Mortgage, lease, tax, maintenance..."
+        valuation: "$185,000",
+        mortgageBalance: 0,
+        mortgagePmt: 0,
+        obligations: []
       },
       {
         id: "bk-01",
         code: "P-02",
         title: "BROOKLYN",
-        location: "1019 VAN SICLEN AVE, BLDG 9, UNIT 6A · KINGS COUNTY, NY · 427 SF STUDIO",
+        location: "1019 VAN SICLEN AVE, BLDG 9, UNIT 6A · KINGS COUNTY, NY · 427 SF",
         status: "OWNED · MORTGAGED",
-        valuation: "$298,079 PROJ. ($249,100 PUR. 05/2023)",
-        rent: "$1,741/MO NOTED PMT ($353.43 MODEL)",
-        rentNumeric: 1741,
-        mortgageNumeric: 228687,
-        mortgageOrigNumeric: 224190,
+        valuation: "$298,079 PROJ.",
+        mortgageBalance: 228687,
+        mortgagePmt: 1741,
+        hoaMonthly: 420,
+        electricMonthly: 115,
+        taxAnnual: 2520,
+        hazardAnnual: 1140,
         payoffToggle: true,
         obligations: [
           {
-            label: "UWM / NATIONSTAR (#7253)",
-            balance: "$228,687 noted ($224,190 orig., 6.999%, 30-yr)",
-            monthly: "$1,741/mo noted",
-            mode: "mortgage",
-            payoffText: "PAID OFF ($0/mo)"
+            label: "MORTGAGE BAL (UWM / #7253)",
+            balance: "$228,687",
+            note: "6.999% · 30-YR",
+            mode: "mortgage"
           },
           {
-            label: "HOA / COMMON CHARGES (CLICKPAY)",
-            balance: "Verify statement",
-            monthly: "Verify monthly",
-            mode: "direct",
-            payoffText: "Direct monthly (verify statement)"
+            label: "HOA BAL (CLICKPAY · MOCK)",
+            balance: "$840 DUE",
+            note: "$420/MO",
+            mode: "direct"
           },
           {
-            label: "ELECTRIC (METERY)",
-            balance: "Check arrears / plan",
-            monthly: "Verify monthly",
-            mode: "direct",
-            payoffText: "Direct monthly (check arrears/plan)"
+            label: "ELECTRIC BAL (METERY · MOCK)",
+            balance: "$345 ARREARS",
+            note: "$115/MO",
+            mode: "direct"
           },
           {
-            label: "KINGS COUNTY TAX (ANNUAL)",
-            balance: "Verify bill",
-            monthly: "Via escrow",
-            mode: "escrow",
-            payoffText: "Direct annual / monthly reserve"
+            label: "ESCROW RES. (KINGS CO. TAX · MOCK)",
+            balance: "$1,260 HELD",
+            note: "$2,520/YR · VIA ESCROW",
+            mode: "escrow"
           },
           {
-            label: "HAZARD INSURANCE (ANNUAL)",
-            balance: "Verify policy",
-            monthly: "Via escrow",
-            mode: "escrow",
-            payoffText: "Direct annual / monthly reserve"
+            label: "ESCROW RES. (HAZARD INS. · MOCK)",
+            balance: "$570 HELD",
+            note: "$1,140/YR · VIA ESCROW",
+            mode: "escrow"
           },
           {
-            label: "COMPLIANCE / DISPUTE",
-            balance: "2025 condo lien note",
-            monthly: "Counselor ref",
-            mode: "meta",
-            payoffText: "Counselor ref"
+            label: "2025 CONDO LIEN / DOCS",
+            balance: "DISPUTE OPEN",
+            note: "TRIED STONE LLC",
+            mode: "meta"
           }
-        ],
-        placeholder: "Confirm Nationstar/UWM balance, $1,741 breakdown, ClickPay HOA, Metergy arrears, tax & hazard..."
+        ]
       },
       {
         id: "tbd-03",
@@ -317,11 +310,9 @@
         location: "LOCATION TBD",
         status: "COMING SOON",
         valuation: "—",
-        rent: "—",
-        rentNumeric: null,
-        mortgageNumeric: null,
-        obligations: [],
-        placeholder: "Target market, budget, underwriting..."
+        mortgageBalance: 0,
+        mortgagePmt: 0,
+        obligations: []
       },
       {
         id: "tbd-04",
@@ -330,11 +321,9 @@
         location: "LOCATION TBD",
         status: "COMING SOON",
         valuation: "—",
-        rent: "—",
-        rentNumeric: null,
-        mortgageNumeric: null,
-        obligations: [],
-        placeholder: "Target market, budget, underwriting..."
+        mortgageBalance: 0,
+        mortgagePmt: 0,
+        obligations: []
       }
     ];
 
@@ -342,12 +331,16 @@
     const counter = document.getElementById("reCounter");
     const prevBtn = document.getElementById("rePrev");
     const nextBtn = document.getElementById("reNext");
-    const rentTotalEl = document.getElementById("reTotalRent");
+    const monthlyTotalEl = document.getElementById("reTotalMonthly");
     const debtTotalEl = document.getElementById("reTotalDebt");
     const statusEl = document.getElementById("saveStatus");
     const tabs = document.querySelectorAll(".tab");
     const panels = document.querySelectorAll(".panel");
     let timer;
+
+    function fmtMoney(n) {
+      return "$" + Math.round(n).toLocaleString();
+    }
 
     function flashSaved() {
       statusEl.classList.add("is-visible");
@@ -355,43 +348,40 @@
       timer = setTimeout(() => statusEl.classList.remove("is-visible"), 1500);
     }
 
-    const numericRents = properties
-      .map((p) => p.rentNumeric)
-      .filter((v) => typeof v === "number" && !Number.isNaN(v));
-    if (numericRents.length > 0) {
-      const sum = numericRents.reduce((a, b) => a + b, 0);
-      rentTotalEl.textContent = "$" + sum.toLocaleString();
-    }
+    const bk = properties.find((p) => p.id === "bk-01");
+    const bkEscrowMo = ((bk.taxAnnual || 0) + (bk.hazardAnnual || 0)) / 12;
+    const bkCurrentMo = (bk.mortgagePmt || 0) + (bk.hoaMonthly || 0) + (bk.electricMonthly || 0) + bkEscrowMo;
+    const bkPayoffMo = (bk.hoaMonthly || 0) + (bk.electricMonthly || 0) + bkEscrowMo;
 
-    const numericDebt = properties
-      .map((p) => p.mortgageNumeric)
-      .filter((v) => typeof v === "number" && !Number.isNaN(v));
-    if (numericDebt.length > 0) {
-      const debtSum = numericDebt.reduce((a, b) => a + b, 0);
-      debtTotalEl.textContent = "$" + debtSum.toLocaleString();
-    }
+    debtTotalEl.textContent = fmtMoney(bk.mortgageBalance || 0);
+    monthlyTotalEl.textContent = fmtMoney(bkCurrentMo) + "/MO";
 
     function renderObligations(prop, paidOff) {
       if (!prop.obligations || prop.obligations.length === 0) return "";
       const rows = prop.obligations
         .map((item) => {
-          let monthlyDisplay = item.monthly;
-          let tag = "";
+          let rowMode = item.mode;
+          let balanceText = item.balance;
+          let noteText = item.note;
+
           if (paidOff) {
             if (item.mode === "mortgage") {
-              monthlyDisplay = item.payoffText;
-              tag = " · PAID OFF";
+              rowMode = "paid-off";
+              balanceText = "$0";
+              noteText = "PAID OFF";
             } else if (item.mode === "escrow") {
-              monthlyDisplay = item.payoffText;
-              tag = " · DIRECT CASHFLOW";
+              rowMode = "direct-promoted";
+              noteText = item.note.replace("VIA ESCROW", "DIRECT ANNUAL");
             }
-          } else if (item.mode === "escrow") {
-            tag = " · ESCROWED";
           }
+
           return `
-            <div class="ledger-row" data-mode="${item.mode}">
-              <dt class="meta">${item.label}${tag}</dt>
-              <dd>${item.balance} — <strong>${monthlyDisplay}</strong></dd>
+            <div class="ledger-row" data-mode="${rowMode}">
+              <dt class="meta">${item.label}</dt>
+              <dd>
+                <span class="ledger-amt">${balanceText}</span>
+                <span class="meta">${noteText}</span>
+              </dd>
             </div>
           `;
         })
@@ -400,15 +390,19 @@
     }
 
     properties.forEach((prop) => {
-      const saved = localStorage.getItem("prop_note_" + prop.id) || "";
       const savedPayoff = localStorage.getItem("prop_payoff_" + prop.id) === "true";
       const card = document.createElement("article");
       card.className = "slide prop-card" + (prop.status === "COMING SOON" ? " is-pending" : "");
 
+      const isBrooklyn = prop.id === "bk-01";
+      const monthlyMetric = isBrooklyn
+        ? (savedPayoff ? fmtMoney(bkPayoffMo) + "/MO (NO MTG)" : fmtMoney(bkCurrentMo) + "/MO (MTG+HOA+ELEC+ESC)")
+        : "—";
+
       const toggleHtml = prop.payoffToggle
         ? `
           <div class="payoff-bar">
-            <span class="meta">VIEW MODE</span>
+            <span class="meta">MODE</span>
             <button type="button" class="step-btn payoff-toggle" data-prop-id="${prop.id}" aria-pressed="${savedPayoff}">
               ${savedPayoff ? "POST-PAYOFF (DIRECT)" : "CURRENT (ESCROWED)"}
             </button>
@@ -432,14 +426,10 @@
             </div>
             <div>
               <dt class="meta">MONTHLY OBLIGATION</dt>
-              <dd>${prop.rent}</dd>
+              <dd class="js-monthly-metric">${monthlyMetric}</dd>
             </div>
           </dl>
           <div class="ledger-slot">${renderObligations(prop, savedPayoff)}</div>
-        </div>
-        <div class="card-notes">
-          <label class="meta" for="note_${prop.id}">NOTES</label>
-          <textarea id="note_${prop.id}" placeholder="${prop.placeholder}">${saved}</textarea>
         </div>
       `;
 
@@ -450,17 +440,13 @@
           localStorage.setItem("prop_payoff_" + prop.id, String(nextState));
           toggleBtn.setAttribute("aria-pressed", String(nextState));
           toggleBtn.textContent = nextState ? "POST-PAYOFF (DIRECT)" : "CURRENT (ESCROWED)";
-          const slot = card.querySelector(".ledger-slot");
-          slot.innerHTML = renderObligations(prop, nextState);
+          card.querySelector(".js-monthly-metric").textContent = nextState
+            ? fmtMoney(bkPayoffMo) + "/MO (NO MTG)"
+            : fmtMoney(bkCurrentMo) + "/MO (MTG+HOA+ELEC+ESC)";
+          card.querySelector(".ledger-slot").innerHTML = renderObligations(prop, nextState);
           flashSaved();
         });
       }
-
-      const area = card.querySelector("textarea");
-      area.addEventListener("input", (e) => {
-        localStorage.setItem("prop_note_" + prop.id, e.target.value);
-        flashSaved();
-      });
 
       track.appendChild(card);
     });
