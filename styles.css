@@ -184,10 +184,10 @@ body {
 .carousel-viewport {
   flex: 1 1 auto;
   min-height: 0;
-  width: 100%;
   max-width: 1180px;
+  width: calc(100% - 56px);
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0;
   overflow: hidden;
 }
 
