@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light only" />
   <title>CAPITAL &amp; ASSETS — LEDGER</title>
-  <link rel="stylesheet" href="./styles.css?v=21" />
+  <link rel="stylesheet" href="./styles.css?v=22" />
 </head>
 <body>
   <div class="app">
@@ -26,6 +27,7 @@
     </header>
 
     <main class="stage">
+
       <!-- 01. REAL ESTATE -->
       <section class="panel is-active" id="panel-real-estate" role="tabpanel">
         <div class="panel-head">
@@ -39,6 +41,7 @@
 
         <div class="carousel-viewport" aria-label="Real Estate Carousel">
           <div class="carousel-track" id="reTrack">
+
             <!-- Slide 01: Overview -->
             <aside class="slide overview-slide" aria-label="Real Estate Overview">
               <div class="slide-body">
@@ -46,6 +49,7 @@
                   <span class="meta">PORTFOLIO</span>
                   <span class="meta">OVERVIEW &middot; MOCK BALANCES</span>
                 </div>
+
                 <h3 class="card-title">REAL ESTATE</h3>
                 <div class="card-sub">04 TOTAL SLOTS &middot; ESCROW-AWARE LEDGER</div>
 
@@ -81,6 +85,7 @@
                 <span>P-01 MILWAUKEE &middot; P-02 BROOKLYN (UWM/MR. COOPER #7253) &middot; P-03 TBD &middot; P-04 TBD</span>
               </div>
             </aside>
+
           </div>
         </div>
       </section>
@@ -230,6 +235,7 @@
           </table>
         </div>
       </section>
+
     </main>
 
     <footer class="footer">
@@ -249,8 +255,18 @@
           status: "ACTIVE",
           valuation: "VERIFY COMP",
           obligations: [
-            { label: "OWNERSHIP STATUS", value: "ACTIVE", note: "MKE MARKET", mode: "meta" },
-            { label: "DIRECT OBLIGATIONS", value: "PENDING", note: "ADD STATEMENT", mode: "meta" }
+            {
+              label: "OWNERSHIP STATUS",
+              value: "ACTIVE",
+              note: "MKE MARKET",
+              mode: "meta"
+            },
+            {
+              label: "DIRECT OBLIGATIONS",
+              value: "PENDING",
+              note: "ADD STATEMENT",
+              mode: "meta"
+            }
           ]
         },
         {
@@ -268,12 +284,42 @@
           hazardAnnual: 1140,
           payoffToggle: true,
           obligations: [
-            { label: "MORTGAGE BAL (UWM / #7253)", value: "$228,687", note: "6.999% · 30-YR", mode: "mortgage" },
-            { label: "HOA BAL (CLICKPAY · MOCK)", value: "$840 DUE", note: "$420/MO", mode: "direct" },
-            { label: "ELECTRIC BAL (METERY · MOCK)", value: "$345 ARREARS", note: "$115/MO", mode: "direct" },
-            { label: "ESCROW RES. (KINGS CO. TAX · MOCK)", value: "$1,260 HELD", note: "$2,520/YR · VIA ESCROW", mode: "escrow" },
-            { label: "ESCROW RES. (HAZARD INS. · MOCK)", value: "$570 HELD", note: "$1,140/YR · VIA ESCROW", mode: "escrow" },
-            { label: "2025 CONDO LIEN / ENTITY", value: "DISPUTE OPEN", note: "TRIED STONE LLC", mode: "meta" }
+            {
+              label: "MORTGAGE BAL (UWM / #7253)",
+              value: "$228,687",
+              note: "6.999% · 30-YR",
+              mode: "mortgage"
+            },
+            {
+              label: "HOA BAL (CLICKPAY · MOCK)",
+              value: "$840 DUE",
+              note: "$420/MO",
+              mode: "direct"
+            },
+            {
+              label: "ELECTRIC BAL (METERY · MOCK)",
+              value: "$345 ARREARS",
+              note: "$115/MO",
+              mode: "direct"
+            },
+            {
+              label: "ESCROW RES. (KINGS CO. TAX · MOCK)",
+              value: "$1,260 HELD",
+              note: "$2,520/YR · VIA ESCROW",
+              mode: "escrow"
+            },
+            {
+              label: "ESCROW RES. (HAZARD INS. · MOCK)",
+              value: "$570 HELD",
+              note: "$1,140/YR · VIA ESCROW",
+              mode: "escrow"
+            },
+            {
+              label: "2025 CONDO LIEN / ENTITY",
+              value: "DISPUTE OPEN",
+              note: "TRIED STONE LLC",
+              mode: "meta"
+            }
           ]
         },
         {
@@ -284,8 +330,18 @@
           status: "COMING SOON",
           valuation: "—",
           obligations: [
-            { label: "TARGET MARKET", value: "TBD", note: "UNDERWRITING", mode: "meta" },
-            { label: "RESERVE ALLOCATION", value: "PENDING", note: "SLOT P-03", mode: "meta" }
+            {
+              label: "TARGET MARKET",
+              value: "TBD",
+              note: "UNDERWRITING",
+              mode: "meta"
+            },
+            {
+              label: "RESERVE ALLOCATION",
+              value: "PENDING",
+              note: "SLOT P-03",
+              mode: "meta"
+            }
           ]
         },
         {
@@ -296,13 +352,24 @@
           status: "COMING SOON",
           valuation: "—",
           obligations: [
-            { label: "TARGET MARKET", value: "TBD", note: "UNDERWRITING", mode: "meta" },
-            { label: "RESERVE ALLOCATION", value: "PENDING", note: "SLOT P-04", mode: "meta" }
+            {
+              label: "TARGET MARKET",
+              value: "TBD",
+              note: "UNDERWRITING",
+              mode: "meta"
+            },
+            {
+              label: "RESERVE ALLOCATION",
+              value: "PENDING",
+              note: "SLOT P-04",
+              mode: "meta"
+            }
           ]
         }
       ];
 
       const track = document.getElementById("reTrack");
+      const viewport = document.querySelector(".carousel-viewport");
       const counter = document.getElementById("reCounter");
       const prevBtn = document.getElementById("rePrev");
       const nextBtn = document.getElementById("reNext");
@@ -311,15 +378,23 @@
       const statusEl = document.getElementById("saveStatus");
       const tabs = document.querySelectorAll(".tab");
       const panels = document.querySelectorAll(".panel");
-      let saveTimer;
 
-      const fmtMoney = (n) => "$" + Math.round(n).toLocaleString();
+      let saveTimer;
+      let activeIndex = 0;
+
+      const fmtMoney = (n) =>
+        "$" + Math.round(n).toLocaleString();
 
       function flashSaved() {
         if (!statusEl) return;
+
         statusEl.classList.add("is-visible");
+
         clearTimeout(saveTimer);
-        saveTimer = setTimeout(() => statusEl.classList.remove("is-visible"), 1500);
+
+        saveTimer = setTimeout(() => {
+          statusEl.classList.remove("is-visible");
+        }, 1500);
       }
 
       const bk = properties.find((p) => p.id === "bk-01") || {
@@ -330,12 +405,28 @@
         taxAnnual: 0,
         hazardAnnual: 0
       };
-      const bkEscrowMo = ((bk.taxAnnual || 0) + (bk.hazardAnnual || 0)) / 12;
-      const bkCurrentMo = (bk.mortgagePmt || 0) + (bk.hoaMonthly || 0) + (bk.electricMonthly || 0) + bkEscrowMo;
-      const bkPayoffMo = (bk.hoaMonthly || 0) + (bk.electricMonthly || 0) + bkEscrowMo;
 
-      if (debtTotalEl) debtTotalEl.textContent = fmtMoney(bk.mortgageBalance || 0);
-      if (monthlyTotalEl) monthlyTotalEl.textContent = fmtMoney(bkCurrentMo) + "/MO";
+      const bkEscrowMo =
+        ((bk.taxAnnual || 0) + (bk.hazardAnnual || 0)) / 12;
+
+      const bkCurrentMo =
+        (bk.mortgagePmt || 0) +
+        (bk.hoaMonthly || 0) +
+        (bk.electricMonthly || 0) +
+        bkEscrowMo;
+
+      const bkPayoffMo =
+        (bk.hoaMonthly || 0) +
+        (bk.electricMonthly || 0) +
+        bkEscrowMo;
+
+      if (debtTotalEl) {
+        debtTotalEl.textContent = fmtMoney(bk.mortgageBalance || 0);
+      }
+
+      if (monthlyTotalEl) {
+        monthlyTotalEl.textContent = fmtMoney(bkCurrentMo) + "/MO";
+      }
 
       function readPayoff(id) {
         try {
@@ -352,7 +443,13 @@
       }
 
       function renderObligations(prop, paidOff) {
-        if (!Array.isArray(prop.obligations) || prop.obligations.length === 0) return "";
+        if (
+          !Array.isArray(prop.obligations) ||
+          prop.obligations.length === 0
+        ) {
+          return "";
+        }
+
         const rows = prop.obligations.map((item) => {
           let mode = item.mode || "meta";
           let value = item.value;
@@ -381,20 +478,35 @@
         return `<dl class="card-ledger">${rows}</dl>`;
       }
 
+      /* Generate all four property cards */
       properties.forEach((prop) => {
-        const paidOff = prop.payoffToggle ? readPayoff(prop.id) : false;
+        const paidOff = prop.payoffToggle
+          ? readPayoff(prop.id)
+          : false;
+
         const card = document.createElement("article");
-        card.className = "slide prop-card" + (prop.status === "COMING SOON" ? " is-pending" : "");
+
+        card.className =
+          "slide prop-card" +
+          (prop.status === "COMING SOON" ? " is-pending" : "");
 
         const monthlyMetric = prop.id === "bk-01"
-          ? (paidOff ? fmtMoney(bkPayoffMo) + "/MO (NO MTG)" : fmtMoney(bkCurrentMo) + "/MO (MTG+HOA+ELEC+ESC)")
+          ? (
+              paidOff
+                ? fmtMoney(bkPayoffMo) + "/MO (NO MTG)"
+                : fmtMoney(bkCurrentMo) + "/MO (MTG+HOA+ELEC+ESC)"
+            )
           : "—";
 
         const toggleHtml = prop.payoffToggle
           ? `
             <div class="payoff-bar">
               <span class="meta">MODE</span>
-              <button type="button" class="step-btn payoff-toggle" aria-pressed="${paidOff}">
+              <button
+                type="button"
+                class="step-btn payoff-toggle"
+                aria-pressed="${paidOff}"
+              >
                 ${paidOff ? "POST-PAYOFF (DIRECT)" : "CURRENT (ESCROWED)"}
               </button>
             </div>
@@ -407,9 +519,13 @@
               <span class="meta">${prop.code}</span>
               <span class="meta">${prop.status}</span>
             </div>
+
             <h3 class="card-title">${prop.title}</h3>
+
             <div class="card-sub">${prop.location}</div>
+
             ${toggleHtml}
+
             <dl class="card-metrics">
               <div>
                 <dt class="meta">VALUATION</dt>
@@ -420,21 +536,39 @@
                 <dd class="js-monthly-metric">${monthlyMetric}</dd>
               </div>
             </dl>
-            <div class="ledger-slot">${renderObligations(prop, paidOff)}</div>
+
+            <div class="ledger-slot">
+              ${renderObligations(prop, paidOff)}
+            </div>
           </div>
         `;
 
         const toggleBtn = card.querySelector(".payoff-toggle");
+
         if (toggleBtn && prop.id === "bk-01") {
           toggleBtn.addEventListener("click", () => {
-            const nextState = toggleBtn.getAttribute("aria-pressed") !== "true";
+            const nextState =
+              toggleBtn.getAttribute("aria-pressed") !== "true";
+
             writePayoff(prop.id, nextState);
-            toggleBtn.setAttribute("aria-pressed", String(nextState));
-            toggleBtn.textContent = nextState ? "POST-PAYOFF (DIRECT)" : "CURRENT (ESCROWED)";
-            card.querySelector(".js-monthly-metric").textContent = nextState
-              ? fmtMoney(bkPayoffMo) + "/MO (NO MTG)"
-              : fmtMoney(bkCurrentMo) + "/MO (MTG+HOA+ELEC+ESC)";
-            card.querySelector(".ledger-slot").innerHTML = renderObligations(prop, nextState);
+
+            toggleBtn.setAttribute(
+              "aria-pressed",
+              String(nextState)
+            );
+
+            toggleBtn.textContent = nextState
+              ? "POST-PAYOFF (DIRECT)"
+              : "CURRENT (ESCROWED)";
+
+            card.querySelector(".js-monthly-metric").textContent =
+              nextState
+                ? fmtMoney(bkPayoffMo) + "/MO (NO MTG)"
+                : fmtMoney(bkCurrentMo) + "/MO (MTG+HOA+ELEC+ESC)";
+
+            card.querySelector(".ledger-slot").innerHTML =
+              renderObligations(prop, nextState);
+
             flashSaved();
           });
         }
@@ -442,50 +576,110 @@
         track.appendChild(card);
       });
 
-      const slides = () => Array.from(track.querySelectorAll(".slide"));
-      let activeIndex = 0;
+      /* Carousel positioning */
+      const slides = () =>
+        Array.from(track.querySelectorAll(".slide"));
 
       function goToSlide(idx) {
         const list = slides();
-        activeIndex = Math.max(0, Math.min(list.length - 1, idx));
-        // Percentage translateX avoids subpixel/GPU seam clipping on flex carousels
-        track.style.transform = `translateX(-${activeIndex * 100}%)`;
-        counter.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`;
+
+        if (!list.length || !viewport) return;
+
+        activeIndex = Math.max(
+          0,
+          Math.min(list.length - 1, idx)
+        );
+
+        const viewportWidth = viewport.clientWidth;
+
+        // Set the track to the combined width of all cards.
+        track.style.width =
+          `${viewportWidth * list.length}px`;
+
+        // Each slide occupies exactly one viewport width.
+        list.forEach((slide) => {
+          slide.style.flex = `0 0 ${viewportWidth}px`;
+          slide.style.width = `${viewportWidth}px`;
+          slide.style.maxWidth = "none";
+        });
+
+        // Move by the exact pixel width of one card.
+        track.style.transform =
+          `translate3d(-${activeIndex * viewportWidth}px, 0, 0)`;
+
+        counter.textContent =
+          `${String(activeIndex + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`;
+
         prevBtn.disabled = activeIndex === 0;
         nextBtn.disabled = activeIndex === list.length - 1;
       }
 
-      prevBtn.addEventListener("click", () => goToSlide(activeIndex - 1));
-      nextBtn.addEventListener("click", () => goToSlide(activeIndex + 1));
+      prevBtn.addEventListener("click", () => {
+        goToSlide(activeIndex - 1);
+      });
 
+      nextBtn.addEventListener("click", () => {
+        goToSlide(activeIndex + 1);
+      });
+
+      /* Touch swipe navigation */
       let touchStartX = 0;
+
       track.addEventListener("touchstart", (e) => {
         touchStartX = e.changedTouches[0].screenX;
       }, { passive: true });
+
       track.addEventListener("touchend", (e) => {
-        const diff = touchStartX - e.changedTouches[0].screenX;
+        const diff =
+          touchStartX - e.changedTouches[0].screenX;
+
         if (Math.abs(diff) > 50) {
           goToSlide(activeIndex + (diff > 0 ? 1 : -1));
         }
       }, { passive: true });
 
+      /* Recalculate slide widths when the window changes size */
+      let resizeTimer;
+
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+
+        resizeTimer = setTimeout(() => {
+          goToSlide(activeIndex);
+        }, 100);
+      });
+
+      /* Initial carousel position */
       goToSlide(0);
 
+      /* Investment category navigation */
       tabs.forEach((tab) => {
         tab.addEventListener("click", () => {
           const targetId = "panel-" + tab.dataset.tab;
+
           tabs.forEach((t) => {
             const active = t === tab;
+
             t.classList.toggle("is-active", active);
             t.setAttribute("aria-selected", String(active));
           });
+
           panels.forEach((panel) => {
             const active = panel.id === targetId;
+
             panel.classList.toggle("is-active", active);
             panel.hidden = !active;
           });
+
+          // Recalculate dimensions when returning to Real Estate.
+          if (targetId === "panel-real-estate") {
+            requestAnimationFrame(() => {
+              goToSlide(activeIndex);
+            });
+          }
         });
       });
+
     })();
   </script>
 </body>
