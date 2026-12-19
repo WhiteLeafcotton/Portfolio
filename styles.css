@@ -167,36 +167,33 @@ body {
   cursor: default;
 }
 
-/* Centered Single-Card Carousel */
-.carousel {
+/* Locked Single-Card Slider (header & footer never move) */
+.carousel-viewport {
   flex: 1 1 auto;
   min-height: 0;
   width: 100%;
-  display: flex;
-  flex-direction: row;
-  gap: 32px;
-  padding: 0 calc(50% - min(562px, calc(50% - 48px)));
-  scroll-padding-inline: calc(50% - min(562px, calc(50% - 48px)));
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 28px;
+  overflow: hidden;
 }
 
-.carousel::-webkit-scrollbar {
-  display: none;
+.carousel-track {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .slide {
-  flex: 0 0 min(1124px, calc(100% - 96px));
+  flex: 0 0 100%;
+  width: 100%;
   height: 100%;
   padding: 32px 40px;
   background: #ffffff;
   color: #0a0a0a;
   border: 1px solid #0a0a0a;
-  scroll-snap-align: center;
-  scroll-snap-stop: always;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   gap: 20px;
@@ -362,19 +359,15 @@ th {
 @media (max-width: 860px) {
   .masthead,
   .panel-head,
+  .carousel-viewport,
   .table-box,
   .footer {
     width: calc(100% - 32px);
-  }
-
-  .carousel {
-    gap: 20px;
-    padding: 0 24px;
-    scroll-padding-inline: 24px;
+    padding-left: 0;
+    padding-right: 0;
   }
 
   .slide {
-    flex: 0 0 calc(100% - 48px);
     padding: 22px;
   }
 
