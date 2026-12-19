@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light only" />
   <title>CAPITAL &amp; ASSETS — LEDGER</title>
-  <link rel="stylesheet" href="./styles.css?v=7" />
+  <link rel="stylesheet" href="./styles.css?v=9" />
 </head>
 <body>
   <div class="app">
@@ -39,31 +39,33 @@
 
         <div class="carousel" id="reCarousel" aria-label="Real Estate Carousel">
           <aside class="slide overview-slide" aria-label="Real Estate Overview">
-            <div class="card-top">
-              <span class="meta">PORTFOLIO</span>
-              <span class="meta">OVERVIEW</span>
-            </div>
-            <h3 class="card-title">REAL ESTATE</h3>
-            <div class="card-sub">04 TOTAL SLOTS</div>
+            <div class="slide-body">
+              <div class="card-top">
+                <span class="meta">PORTFOLIO</span>
+                <span class="meta">OVERVIEW</span>
+              </div>
+              <h3 class="card-title">REAL ESTATE</h3>
+              <div class="card-sub">04 TOTAL SLOTS</div>
 
-            <dl class="card-stats">
-              <div>
-                <dt class="meta">ACTIVE</dt>
-                <dd>02</dd>
-              </div>
-              <div>
-                <dt class="meta">COMING SOON</dt>
-                <dd>02</dd>
-              </div>
-              <div>
-                <dt class="meta">MARKETS</dt>
-                <dd>MKE / BKN</dd>
-              </div>
-              <div>
-                <dt class="meta">MONTHLY RENT</dt>
-                <dd id="reTotalRent">&mdash;</dd>
-              </div>
-            </dl>
+              <dl class="card-stats">
+                <div>
+                  <dt class="meta">ACTIVE</dt>
+                  <dd>02</dd>
+                </div>
+                <div>
+                  <dt class="meta">COMING SOON</dt>
+                  <dd>02</dd>
+                </div>
+                <div>
+                  <dt class="meta">MARKETS</dt>
+                  <dd>MKE / BKN</dd>
+                </div>
+                <div>
+                  <dt class="meta">MONTHLY RENT</dt>
+                  <dd id="reTotalRent">&mdash;</dd>
+                </div>
+              </dl>
+            </div>
 
             <div class="overview-foot">
               <span class="meta">ALLOCATION</span>
@@ -222,7 +224,7 @@
 
     <footer class="footer">
       <span>CAPITAL &amp; ASSETS</span>
-      <span>SWIPE OR USE ARROWS</span>
+      <span>ONE CARD PER SWIPE</span>
     </footer>
   </div>
 
@@ -304,22 +306,24 @@
       card.className = "slide prop-card" + (prop.status !== "ACTIVE" ? " is-pending" : "");
 
       card.innerHTML = `
-        <div class="card-top">
-          <span class="meta">${prop.code}</span>
-          <span class="meta">${prop.status}</span>
+        <div class="slide-body">
+          <div class="card-top">
+            <span class="meta">${prop.code}</span>
+            <span class="meta">${prop.status}</span>
+          </div>
+          <h3 class="card-title">${prop.title}</h3>
+          <div class="card-sub">${prop.location}</div>
+          <dl class="card-metrics">
+            <div>
+              <dt class="meta">VALUATION</dt>
+              <dd>${prop.valuation}</dd>
+            </div>
+            <div>
+              <dt class="meta">MONTHLY RENT</dt>
+              <dd>${prop.rent}</dd>
+            </div>
+          </dl>
         </div>
-        <h3 class="card-title">${prop.title}</h3>
-        <div class="card-sub">${prop.location}</div>
-        <dl class="card-metrics">
-          <div>
-            <dt class="meta">VALUATION</dt>
-            <dd>${prop.valuation}</dd>
-          </div>
-          <div>
-            <dt class="meta">MONTHLY RENT</dt>
-            <dd>${prop.rent}</dd>
-          </div>
-        </dl>
         <div class="card-notes">
           <label class="meta" for="note_${prop.id}">NOTES</label>
           <textarea id="note_${prop.id}" placeholder="${prop.placeholder}">${saved}</textarea>
@@ -336,61 +340,46 @@
     });
 
     const slides = () => Array.from(carousel.querySelectorAll(".slide"));
+    let activeIndex = 0;
 
-    function updateCounter() {
+    function goToSlide(idx) {
       const list = slides();
-      const scrollLeft = carousel.scrollLeft;
-      let closestIdx = 0;
-      let minDist = Infinity;
-
-      list.forEach((slide, idx) => {
-        const dist = Math.abs(slide.offsetLeft - carousel.offsetLeft - scrollLeft);
-        if (dist < minDist) {
-          minDist = dist;
-          closestIdx = idx;
-        }
-      });
-
+      activeIndex = Math.max(0, Math.min(list.length - 1, idx));
+      const target = list[activeIndex];
+      target.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
       const total = String(list.length).padStart(2, "0");
-      const current = String(closestIdx + 1).padStart(2, "0");
+      const current = String(activeIndex + 1).padStart(2, "0");
       counter.textContent = `${current} / ${total}`;
     }
 
-    function stepSlide(dir) {
-      const list = slides();
-      const scrollLeft = carousel.scrollLeft;
-      let currentIdx = 0;
-      let minDist = Infinity;
+    prevBtn.addEventListener("click", () => goToSlide(activeIndex - 1));
+    nextBtn.addEventListener("click", () => goToSlide(activeIndex + 1));
 
+    carousel.addEventListener("scroll", () => {
+      const list = slides();
+      const center = carousel.scrollLeft + carousel.clientWidth / 2;
+      let closest = 0;
+      let best = Infinity;
       list.forEach((slide, idx) => {
-        const dist = Math.abs(slide.offsetLeft - carousel.offsetLeft - scrollLeft);
-        if (dist < minDist) {
-          minDist = dist;
-          currentIdx = idx;
+        const mid = slide.offsetLeft + slide.offsetWidth / 2;
+        const dist = Math.abs(mid - center);
+        if (dist < best) {
+          best = dist;
+          closest = idx;
         }
       });
+      activeIndex = closest;
+      const total = String(list.length).padStart(2, "0");
+      const current = String(activeIndex + 1).padStart(2, "0");
+      counter.textContent = `${current} / ${total}`;
+    }, { passive: true });
 
-      const nextIdx = Math.max(0, Math.min(list.length - 1, currentIdx + dir));
-      const target = list[nextIdx];
-      carousel.scrollTo({
-        left: target.offsetLeft - carousel.offsetLeft,
-        behavior: "smooth"
-      });
-    }
-
-    prevBtn.addEventListener("click", () => stepSlide(-1));
-    nextBtn.addEventListener("click", () => stepSlide(1));
-    carousel.addEventListener("scroll", updateCounter, { passive: true });
-
-    // Translate vertical mouse wheel into horizontal carousel movement
     carousel.addEventListener("wheel", (e) => {
       if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
         e.preventDefault();
-        carousel.scrollLeft += e.deltaY;
+        goToSlide(activeIndex + (e.deltaY > 0 ? 1 : -1));
       }
     }, { passive: false });
-
-    updateCounter();
 
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
