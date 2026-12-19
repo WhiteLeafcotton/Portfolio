@@ -157,24 +157,29 @@ body {
   cursor: pointer;
 }
 
-.step-btn:hover {
+.step-btn:hover:not(:disabled) {
   background: #0a0a0a;
   color: #ffffff;
 }
 
-/* Rectangular Single-Card Carousel */
+.step-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Centered Single-Card Carousel */
 .carousel {
   flex: 1 1 auto;
   min-height: 0;
   width: 100%;
   display: flex;
   flex-direction: row;
-  gap: 48px;
-  padding: 0 max(28px, calc((100% - 1180px) / 2 + 28px));
+  gap: 32px;
+  padding: 0 calc(50% - min(562px, calc(50% - 48px)));
+  scroll-padding-inline: calc(50% - min(562px, calc(50% - 48px)));
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
@@ -184,8 +189,7 @@ body {
 }
 
 .slide {
-  flex: 0 0 calc(100% - 56px);
-  max-width: 1124px;
+  flex: 0 0 min(1124px, calc(100% - 96px));
   height: 100%;
   padding: 32px 40px;
   background: #ffffff;
@@ -227,19 +231,23 @@ body {
   color: #666666;
 }
 
-.card-stats,
-.card-metrics {
-  margin: 12px 0 0;
+/* Balanced Overview Layout */
+.overview-split {
+  margin-top: 14px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-  padding: 16px 0;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 32px;
+  align-items: start;
+  padding: 20px 0;
   border-top: 1px solid #d4d4d4;
   border-bottom: 1px solid #d4d4d4;
 }
 
-.card-metrics {
+.card-stats {
+  margin: 0;
+  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 28px;
 }
 
 .card-stats dd,
@@ -249,18 +257,34 @@ body {
   letter-spacing: 0.06em;
 }
 
-.overview-foot {
-  align-self: end;
-  border-top: 1px solid #d4d4d4;
-  padding-top: 14px;
+.overview-notes p {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.65;
+  color: #555555;
 }
 
-.overview-foot p {
-  margin: 6px 0 0;
-  max-width: 72ch;
-  font-size: 12px;
-  line-height: 1.6;
+.overview-foot {
+  align-self: end;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid #d4d4d4;
+  padding-top: 14px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
   color: #555555;
+}
+
+.card-metrics {
+  margin: 12px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding: 16px 0;
+  border-top: 1px solid #d4d4d4;
+  border-bottom: 1px solid #d4d4d4;
 }
 
 .card-notes {
@@ -344,16 +368,18 @@ th {
   }
 
   .carousel {
-    padding: 0 16px;
-    gap: 24px;
+    gap: 20px;
+    padding: 0 24px;
+    scroll-padding-inline: 24px;
   }
 
   .slide {
-    flex: 0 0 calc(100% - 32px);
+    flex: 0 0 calc(100% - 48px);
     padding: 22px;
   }
 
-  .card-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .overview-split {
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
 }
