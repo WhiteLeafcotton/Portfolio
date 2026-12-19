@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light only" />
   <title>CAPITAL &amp; ASSETS — LEDGER</title>
-  <link rel="stylesheet" href="./styles.css?v=9" />
+  <link rel="stylesheet" href="./styles.css?v=10" />
 </head>
 <body>
   <div class="app">
@@ -47,29 +47,36 @@
               <h3 class="card-title">REAL ESTATE</h3>
               <div class="card-sub">04 TOTAL SLOTS</div>
 
-              <dl class="card-stats">
-                <div>
-                  <dt class="meta">ACTIVE</dt>
-                  <dd>02</dd>
+              <div class="overview-split">
+                <dl class="card-stats">
+                  <div>
+                    <dt class="meta">ACTIVE</dt>
+                    <dd>02</dd>
+                  </div>
+                  <div>
+                    <dt class="meta">COMING SOON</dt>
+                    <dd>02</dd>
+                  </div>
+                  <div>
+                    <dt class="meta">MARKETS</dt>
+                    <dd>MKE / BKN</dd>
+                  </div>
+                  <div>
+                    <dt class="meta">MONTHLY RENT</dt>
+                    <dd id="reTotalRent">&mdash;</dd>
+                  </div>
+                </dl>
+
+                <div class="overview-notes">
+                  <span class="meta">ALLOCATION</span>
+                  <p>Milwaukee, WI and Brooklyn, NY are active; two acquisition slots are reserved for upcoming properties.</p>
                 </div>
-                <div>
-                  <dt class="meta">COMING SOON</dt>
-                  <dd>02</dd>
-                </div>
-                <div>
-                  <dt class="meta">MARKETS</dt>
-                  <dd>MKE / BKN</dd>
-                </div>
-                <div>
-                  <dt class="meta">MONTHLY RENT</dt>
-                  <dd id="reTotalRent">&mdash;</dd>
-                </div>
-              </dl>
+              </div>
             </div>
 
             <div class="overview-foot">
-              <span class="meta">ALLOCATION</span>
-              <p>Milwaukee, WI and Brooklyn, NY active; two slots reserved for upcoming acquisitions.</p>
+              <span class="meta">SLOTS</span>
+              <span>P-01 MILWAUKEE &middot; P-02 BROOKLYN &middot; P-03 TBD &middot; P-04 TBD</span>
             </div>
           </aside>
         </div>
@@ -341,25 +348,14 @@
 
     const slides = () => Array.from(carousel.querySelectorAll(".slide"));
     let activeIndex = 0;
+    let scrollTick = null;
 
-    function goToSlide(idx) {
-      const list = slides();
-      activeIndex = Math.max(0, Math.min(list.length - 1, idx));
-      const target = list[activeIndex];
-      target.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-      const total = String(list.length).padStart(2, "0");
-      const current = String(activeIndex + 1).padStart(2, "0");
-      counter.textContent = `${current} / ${total}`;
-    }
-
-    prevBtn.addEventListener("click", () => goToSlide(activeIndex - 1));
-    nextBtn.addEventListener("click", () => goToSlide(activeIndex + 1));
-
-    carousel.addEventListener("scroll", () => {
+    function syncCounter() {
       const list = slides();
       const center = carousel.scrollLeft + carousel.clientWidth / 2;
       let closest = 0;
       let best = Infinity;
+
       list.forEach((slide, idx) => {
         const mid = slide.offsetLeft + slide.offsetWidth / 2;
         const dist = Math.abs(mid - center);
@@ -368,18 +364,35 @@
           closest = idx;
         }
       });
+
       activeIndex = closest;
       const total = String(list.length).padStart(2, "0");
       const current = String(activeIndex + 1).padStart(2, "0");
       counter.textContent = `${current} / ${total}`;
+      prevBtn.disabled = activeIndex === 0;
+      nextBtn.disabled = activeIndex === list.length - 1;
+    }
+
+    function goToSlide(idx) {
+      const list = slides();
+      const clamped = Math.max(0, Math.min(list.length - 1, idx));
+      const target = list[clamped];
+      const targetLeft = target.offsetLeft - (carousel.clientWidth - target.offsetWidth) / 2;
+      carousel.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+      activeIndex = clamped;
+      syncCounter();
+    }
+
+    prevBtn.addEventListener("click", () => goToSlide(activeIndex - 1));
+    nextBtn.addEventListener("click", () => goToSlide(activeIndex + 1));
+
+    carousel.addEventListener("scroll", () => {
+      if (scrollTick) cancelAnimationFrame(scrollTick);
+      scrollTick = requestAnimationFrame(syncCounter);
     }, { passive: true });
 
-    carousel.addEventListener("wheel", (e) => {
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        e.preventDefault();
-        goToSlide(activeIndex + (e.deltaY > 0 ? 1 : -1));
-      }
-    }, { passive: false });
+    window.addEventListener("resize", () => goToSlide(activeIndex));
+    goToSlide(0);
 
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
