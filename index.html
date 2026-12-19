@@ -3,130 +3,157 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Investment & Property Portfolio</title>
+  <title>CAPITAL & ASSETS — LEDGER</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="container">
     <header>
-      <div>
-        <h1>Financial & Investment Hub</h1>
-        <p>Centralized command center organized by investment category.</p>
+      <div class="header-top">
+        <span class="label">INDEX / PORTFOLIO</span>
+        <span id="saveStatus" class="label status-indicator">SAVED</span>
       </div>
-      <span id="saveStatus" class="save-status">Saved to browser</span>
+      <h1>CAPITAL &amp; ASSETS</h1>
+      <nav class="category-nav" aria-label="Investment Categories">
+        <a href="#real-estate">01. REAL ESTATE</a>
+        <a href="#stocks">02. STOCKS</a>
+        <a href="#etfs">03. ETFs</a>
+        <a href="#crypto">04. CRYPTO</a>
+        <a href="#minerals">05. MINERALS</a>
+        <a href="#reserves">06. RESERVES</a>
+      </nav>
     </header>
 
-    <!-- Category 1: Overview / Allocation -->
-    <section class="category-section">
-      <div class="section-header">
-        <h2>Portfolio Summary</h2>
-        <span class="category-tag">All Categories</span>
-      </div>
-      <div class="summary-grid">
-        <div class="stat-card">
-          <div class="stat-label">Real Estate</div>
-          <div class="stat-value">2 / 4 Active</div>
-          <div class="stat-sub">Milwaukee & Brooklyn</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Est. Property Equity</div>
-          <div class="stat-value" id="totalEquity">$0</div>
-          <div class="stat-sub">From property cards below</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Monthly Rent Roll</div>
-          <div class="stat-value" id="totalRent">$0</div>
-          <div class="stat-sub">Active leases</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Liquid & Market Assets</div>
-          <div class="stat-value">$0</div>
-          <div class="stat-sub">Cash, Equities & Reserves</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Category 2: Real Estate -->
-    <section class="category-section" id="real-estate">
-      <div class="section-header">
-        <h2>1. Real Estate</h2>
-        <span class="category-tag">Primary Focus</span>
+    <!-- 01. Real Estate -->
+    <section class="category" id="real-estate">
+      <div class="section-head">
+        <h2>01. REAL ESTATE</h2>
+        <span class="label">02 ACTIVE / 02 PENDING</span>
       </div>
       <div class="property-grid" id="propertyGrid">
         <!-- Rendered by JavaScript -->
       </div>
     </section>
 
-    <!-- Category 3: Equities & Market Investments -->
-    <section class="category-section" id="equities">
-      <div class="section-header">
-        <h2>2. Equities & Market Accounts</h2>
-        <span class="category-tag">Long-Term Growth</span>
+    <!-- 02. Stocks -->
+    <section class="category" id="stocks">
+      <div class="section-head">
+        <h2>02. STOCKS</h2>
+        <span class="label">EQUITIES</span>
       </div>
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>Account / Holding</th>
-              <th>Type</th>
-              <th>Target Allocation</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Brokerage Account</td>
-              <td>Stocks & ETFs</td>
-              <td>--</td>
-              <td><span class="badge active">Active</span></td>
-            </tr>
-            <tr>
-              <td>Retirement Account</td>
-              <td>Index Funds / IRA</td>
-              <td>--</td>
-              <td><span class="badge active">Active</span></td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="ledger">
+        <div class="ledger-row ledger-head">
+          <span>TICKER</span>
+          <span>HOLDING</span>
+          <span>SHARES</span>
+          <span>NOTES</span>
+        </div>
+        <div class="ledger-row">
+          <span>—</span>
+          <span>Add position</span>
+          <span>0</span>
+          <span>Update in index.html</span>
+        </div>
       </div>
     </section>
 
-    <!-- Category 4: Cash Reserves & Acquisition Capital -->
-    <section class="category-section" id="reserves">
-      <div class="section-header">
-        <h2>3. Cash Reserves & Acquisition Fund</h2>
-        <span class="category-tag">Liquidity</span>
+    <!-- 03. ETFs -->
+    <section class="category" id="etfs">
+      <div class="section-head">
+        <h2>03. ETFs</h2>
+        <span class="label">FUNDS &amp; INDICES</span>
       </div>
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>Account</th>
-              <th>Purpose</th>
-              <th>Target</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Property Operating Reserve</td>
-              <td>Maintenance, taxes & vacancies</td>
-              <td>--</td>
-              <td><span class="badge active">Active</span></td>
-            </tr>
-            <tr>
-              <td>Acquisition Fund</td>
-              <td>Capital for Properties #3 & #4</td>
-              <td>--</td>
-              <td><span class="badge soon">Building</span></td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="ledger">
+        <div class="ledger-row ledger-head">
+          <span>TICKER</span>
+          <span>FUND</span>
+          <span>SHARES</span>
+          <span>NOTES</span>
+        </div>
+        <div class="ledger-row">
+          <span>—</span>
+          <span>Add ETF</span>
+          <span>0</span>
+          <span>Update in index.html</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Crypto -->
+    <section class="category" id="crypto">
+      <div class="section-head">
+        <h2>04. CRYPTO</h2>
+        <span class="label">DIGITAL ASSETS</span>
+      </div>
+      <div class="ledger">
+        <div class="ledger-row ledger-head">
+          <span>ASSET</span>
+          <span>CUSTODY</span>
+          <span>UNITS</span>
+          <span>NOTES</span>
+        </div>
+        <div class="ledger-row">
+          <span>—</span>
+          <span>Cold / Exchange</span>
+          <span>0</span>
+          <span>Update in index.html</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Minerals -->
+    <section class="category" id="minerals">
+      <div class="section-head">
+        <h2>05. MINERALS</h2>
+        <span class="label">COMMODITIES &amp; METALS</span>
+      </div>
+      <div class="ledger">
+        <div class="ledger-row ledger-head">
+          <span>ASSET</span>
+          <span>FORM</span>
+          <span>QTY / WT</span>
+          <span>NOTES</span>
+        </div>
+        <div class="ledger-row">
+          <span>—</span>
+          <span>Physical / Rights</span>
+          <span>0</span>
+          <span>Update in index.html</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Reserves -->
+    <section class="category" id="reserves">
+      <div class="section-head">
+        <h2>06. RESERVES</h2>
+        <span class="label">LIQUID CAPITAL</span>
+      </div>
+      <div class="ledger">
+        <div class="ledger-row ledger-head">
+          <span>ACCOUNT</span>
+          <span>PURPOSE</span>
+          <span>TARGET</span>
+          <span>STATUS</span>
+        </div>
+        <div class="ledger-row">
+          <span>OPERATING</span>
+          <span>Property Maintenance</span>
+          <span>—</span>
+          <span>ACTIVE</span>
+        </div>
+        <div class="ledger-row">
+          <span>ACQUISITION</span>
+          <span>Properties 03 &amp; 04</span>
+          <span>—</span>
+          <span>BUILDING</span>
+        </div>
       </div>
     </section>
 
     <footer>
-      Notes entered on this page save locally in your browser. Update property values inside <code>index.html</code> before pushing to GitHub.
+      <span>PORTFOLIO LEDGER</span>
+      <span>LOCAL BROWSER STORAGE ACTIVE FOR PROPERTY NOTES</span>
     </footer>
   </div>
 
@@ -134,118 +161,99 @@
     const properties = [
       {
         id: "mke-01",
-        name: "Milwaukee Property",
-        location: "Milwaukee, WI",
-        status: "Active",
-        statusClass: "active",
-        estValue: 0,
-        monthlyRent: 0,
-        defaultNote: "Tenant info, mortgage due date, or maintenance notes..."
+        index: "P-01",
+        name: "MILWAUKEE",
+        location: "MILWAUKEE, WI",
+        status: "ACTIVE",
+        estValue: "—",
+        monthlyRent: "—",
+        placeholder: "Enter tenant, mortgage, tax, or maintenance notes..."
       },
       {
         id: "bk-01",
-        name: "Brooklyn Property",
-        location: "Brooklyn, NY",
-        status: "Active",
-        statusClass: "active",
-        estValue: 0,
-        monthlyRent: 0,
-        defaultNote: "HOA/co-op info, lease renewal dates, or tax notes..."
+        index: "P-02",
+        name: "BROOKLYN",
+        location: "BROOKLYN, NY",
+        status: "ACTIVE",
+        estValue: "—",
+        monthlyRent: "—",
+        placeholder: "Enter HOA/co-op, lease, or tax notes..."
       },
       {
         id: "tbd-03",
-        name: "Property #3",
-        location: "Location TBD",
-        status: "Coming Soon",
-        statusClass: "soon",
-        estValue: 0,
-        monthlyRent: 0,
-        defaultNote: "Target market, acquisition budget, and checklist..."
+        index: "P-03",
+        name: "COMING SOON",
+        location: "LOCATION TBD",
+        status: "PENDING",
+        estValue: "—",
+        monthlyRent: "—",
+        placeholder: "Target market, budget, and acquisition notes..."
       },
       {
         id: "tbd-04",
-        name: "Property #4",
-        location: "Location TBD",
-        status: "Coming Soon",
-        statusClass: "soon",
-        estValue: 0,
-        monthlyRent: 0,
-        defaultNote: "Target market, acquisition budget, and checklist..."
+        index: "P-04",
+        name: "COMING SOON",
+        location: "LOCATION TBD",
+        status: "PENDING",
+        estValue: "—",
+        monthlyRent: "—",
+        placeholder: "Target market, budget, and acquisition notes..."
       }
     ];
 
     const grid = document.getElementById("propertyGrid");
     const saveStatus = document.getElementById("saveStatus");
+    let statusTimer;
 
     function showSaved() {
       saveStatus.classList.add("visible");
-      setTimeout(() => saveStatus.classList.remove("visible"), 1800);
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(() => {
+        saveStatus.classList.remove("visible");
+      }, 1600);
     }
 
-    function formatCurrency(num) {
-      return num > 0 ? "$" + num.toLocaleString() : "$0";
-    }
+    properties.forEach((prop) => {
+      const savedNote = localStorage.getItem(`note_${prop.id}`) || "";
+      const card = document.createElement("article");
+      card.className = `property-card ${prop.status === "PENDING" ? "pending" : ""}`;
 
-    function renderProperties() {
-      let equityTotal = 0;
-      let rentTotal = 0;
+      card.innerHTML = `
+        <div class="card-meta">
+          <span class="label">${prop.index}</span>
+          <span class="label">${prop.status}</span>
+        </div>
+        <h3>${prop.name}</h3>
+        <div class="location">${prop.location}</div>
 
-      grid.innerHTML = "";
-
-      properties.forEach((prop) => {
-        equityTotal += prop.estValue;
-        rentTotal += prop.monthlyRent;
-
-        const savedNote = localStorage.getItem(`note_${prop.id}`) || "";
-
-        const card = document.createElement("div");
-        card.className = `property-card ${prop.statusClass === "soon" ? "coming-soon" : ""}`;
-
-        card.innerHTML = `
+        <div class="metrics">
           <div>
-            <div class="card-top">
-              <div>
-                <div class="property-title">${prop.name}</div>
-                <div class="property-location">${prop.location}</div>
-              </div>
-              <span class="badge ${prop.statusClass}">${prop.status}</span>
-            </div>
-
-            <div class="metrics">
-              <div>
-                <div class="metric-label">Est. Value</div>
-                <div class="metric-val">${formatCurrency(prop.estValue)}</div>
-              </div>
-              <div>
-                <div class="metric-label">Monthly Rent</div>
-                <div class="metric-val">${formatCurrency(prop.monthlyRent)}</div>
-              </div>
-            </div>
+            <span class="label">VALUATION</span>
+            <div class="metric-val">${prop.estValue}</div>
           </div>
-
-          <div class="notes-box">
-            <label for="note_${prop.id}">Management Notes</label>
-            <textarea
-              id="note_${prop.id}"
-              placeholder="${prop.defaultNote}"
-            >${savedNote}</textarea>
+          <div>
+            <span class="label">MONTHLY RENT</span>
+            <div class="metric-val">${prop.monthlyRent}</div>
           </div>
-        `;
+        </div>
 
-        const textarea = card.querySelector("textarea");
-        textarea.addEventListener("input", (e) => {
-          localStorage.setItem(`note_${prop.id}`, e.target.value);
-          showSaved();
-        });
+        <div class="notes">
+          <label for="note_${prop.id}" class="label">NOTES</label>
+          <textarea
+            id="note_${prop.id}"
+            placeholder="${prop.placeholder}"
+          >${savedNote}</textarea>
+        </div>
+      `;
 
-        grid.appendChild(card);
+      const textarea = card.querySelector("textarea");
+      textarea.addEventListener("input", (e) => {
+        localStorage.setItem(`note_${prop.id}`, e.target.value);
+        showSaved();
       });
 
-      document.getElementById("totalEquity").textContent = formatCurrency(equityTotal);
-      document.getElementById("totalRent").textContent = formatCurrency(rentTotal);
-    }
-
-    renderProperties();
+      grid.appendChild(card);
+    });
   </script>
 </body>
 </html>
