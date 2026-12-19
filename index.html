@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light only" />
   <title>CAPITAL &amp; ASSETS — LEDGER</title>
-  <link rel="stylesheet" href="./styles.css?v=20" />
+  <link rel="stylesheet" href="./styles.css?v=21" />
 </head>
 <body>
   <div class="app">
@@ -245,20 +245,20 @@
           id: "mke-01",
           code: "P-01",
           title: "MILWAUKEE",
-          location: "MILWAUKEE, WI \u00b7 ACTIVE SLOT",
+          location: "MILWAUKEE, WI · ACTIVE SLOT",
           status: "ACTIVE",
           valuation: "VERIFY COMP",
           obligations: [
-            { label: "OWNERSHIP STATUS", value: "ACTIVE", note: "MKE MARKET" },
-            { label: "DIRECT OBLIGATIONS", value: "PENDING", note: "ADD STATEMENT" }
+            { label: "OWNERSHIP STATUS", value: "ACTIVE", note: "MKE MARKET", mode: "meta" },
+            { label: "DIRECT OBLIGATIONS", value: "PENDING", note: "ADD STATEMENT", mode: "meta" }
           ]
         },
         {
           id: "bk-01",
           code: "P-02",
           title: "BROOKLYN",
-          location: "1019 VAN SICLEN AVE, BLDG 9, UNIT 6A \u00b7 KINGS COUNTY, NY \u00b7 427 SF",
-          status: "OWNED \u00b7 MORTGAGED",
+          location: "1019 VAN SICLEN AVE, BLDG 9, UNIT 6A · KINGS COUNTY, NY · 427 SF",
+          status: "OWNED · MORTGAGED",
           valuation: "$298,079 PROJ.",
           mortgageBalance: 228687,
           mortgagePmt: 1741,
@@ -268,11 +268,11 @@
           hazardAnnual: 1140,
           payoffToggle: true,
           obligations: [
-            { label: "MORTGAGE BAL (UWM / #7253)", value: "$228,687", note: "6.999% \u00b7 30-YR", mode: "mortgage" },
-            { label: "HOA BAL (CLICKPAY \u00b7 MOCK)", value: "$840 DUE", note: "$420/MO", mode: "direct" },
-            { label: "ELECTRIC BAL (METERY \u00b7 MOCK)", value: "$345 ARREARS", note: "$115/MO", mode: "direct" },
-            { label: "ESCROW RES. (KINGS CO. TAX \u00b7 MOCK)", value: "$1,260 HELD", note: "$2,520/YR \u00b7 VIA ESCROW", mode: "escrow" },
-            { label: "ESCROW RES. (HAZARD INS. \u00b7 MOCK)", value: "$570 HELD", note: "$1,140/YR \u00b7 VIA ESCROW", mode: "escrow" },
+            { label: "MORTGAGE BAL (UWM / #7253)", value: "$228,687", note: "6.999% · 30-YR", mode: "mortgage" },
+            { label: "HOA BAL (CLICKPAY · MOCK)", value: "$840 DUE", note: "$420/MO", mode: "direct" },
+            { label: "ELECTRIC BAL (METERY · MOCK)", value: "$345 ARREARS", note: "$115/MO", mode: "direct" },
+            { label: "ESCROW RES. (KINGS CO. TAX · MOCK)", value: "$1,260 HELD", note: "$2,520/YR · VIA ESCROW", mode: "escrow" },
+            { label: "ESCROW RES. (HAZARD INS. · MOCK)", value: "$570 HELD", note: "$1,140/YR · VIA ESCROW", mode: "escrow" },
             { label: "2025 CONDO LIEN / ENTITY", value: "DISPUTE OPEN", note: "TRIED STONE LLC", mode: "meta" }
           ]
         },
@@ -280,24 +280,24 @@
           id: "tbd-03",
           code: "P-03",
           title: "COMING SOON",
-          location: "LOCATION TBD \u00b7 ACQUISITION SLOT",
+          location: "LOCATION TBD · ACQUISITION SLOT",
           status: "COMING SOON",
-          valuation: "\u2014",
+          valuation: "—",
           obligations: [
-            { label: "TARGET MARKET", value: "TBD", note: "UNDERWRITING" },
-            { label: "RESERVE ALLOCATION", value: "PENDING", note: "SLOT P-03" }
+            { label: "TARGET MARKET", value: "TBD", note: "UNDERWRITING", mode: "meta" },
+            { label: "RESERVE ALLOCATION", value: "PENDING", note: "SLOT P-03", mode: "meta" }
           ]
         },
         {
           id: "tbd-04",
           code: "P-04",
           title: "COMING SOON",
-          location: "LOCATION TBD \u00b7 ACQUISITION SLOT",
+          location: "LOCATION TBD · ACQUISITION SLOT",
           status: "COMING SOON",
-          valuation: "\u2014",
+          valuation: "—",
           obligations: [
-            { label: "TARGET MARKET", value: "TBD", note: "UNDERWRITING" },
-            { label: "RESERVE ALLOCATION", value: "PENDING", note: "SLOT P-04" }
+            { label: "TARGET MARKET", value: "TBD", note: "UNDERWRITING", mode: "meta" },
+            { label: "RESERVE ALLOCATION", value: "PENDING", note: "SLOT P-04", mode: "meta" }
           ]
         }
       ];
@@ -322,7 +322,14 @@
         saveTimer = setTimeout(() => statusEl.classList.remove("is-visible"), 1500);
       }
 
-      const bk = properties.find((p) => p.id === "bk-01");
+      const bk = properties.find((p) => p.id === "bk-01") || {
+        mortgageBalance: 0,
+        mortgagePmt: 0,
+        hoaMonthly: 0,
+        electricMonthly: 0,
+        taxAnnual: 0,
+        hazardAnnual: 0
+      };
       const bkEscrowMo = ((bk.taxAnnual || 0) + (bk.hazardAnnual || 0)) / 12;
       const bkCurrentMo = (bk.mortgagePmt || 0) + (bk.hoaMonthly || 0) + (bk.electricMonthly || 0) + bkEscrowMo;
       const bkPayoffMo = (bk.hoaMonthly || 0) + (bk.electricMonthly || 0) + bkEscrowMo;
@@ -381,7 +388,7 @@
 
         const monthlyMetric = prop.id === "bk-01"
           ? (paidOff ? fmtMoney(bkPayoffMo) + "/MO (NO MTG)" : fmtMoney(bkCurrentMo) + "/MO (MTG+HOA+ELEC+ESC)")
-          : "\u2014";
+          : "—";
 
         const toggleHtml = prop.payoffToggle
           ? `
@@ -441,7 +448,8 @@
       function goToSlide(idx) {
         const list = slides();
         activeIndex = Math.max(0, Math.min(list.length - 1, idx));
-        track.style.transform = `translate3d(-${activeIndex * 100}%, 0, 0)`;
+        // Percentage translateX avoids subpixel/GPU seam clipping on flex carousels
+        track.style.transform = `translateX(-${activeIndex * 100}%)`;
         counter.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`;
         prevBtn.disabled = activeIndex === 0;
         nextBtn.disabled = activeIndex === list.length - 1;
