@@ -24,12 +24,12 @@ body {
 
 .app {
   height: 100dvh;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 32px 28px 28px;
+  width: 100%;
+  overflow: hidden;
+  padding: 32px 0 28px;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  gap: 28px;
+  gap: 24px;
 }
 
 .meta {
@@ -42,6 +42,9 @@ body {
 
 /* Masthead & Tab Row */
 .masthead {
+  max-width: 1180px;
+  width: calc(100% - 56px);
+  margin: 0 auto;
   border-bottom: 1px solid #0a0a0a;
   padding-bottom: 18px;
 }
@@ -106,6 +109,7 @@ body {
 .panel {
   display: none;
   flex: 1 1 auto;
+  min-width: 0;
   min-height: 0;
   flex-direction: column;
 }
@@ -115,13 +119,15 @@ body {
 }
 
 .panel-head {
+  max-width: 1180px;
+  width: calc(100% - 56px);
+  margin: 0 auto 16px;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 16px;
   border-bottom: 1px solid #0a0a0a;
   padding-bottom: 10px;
-  margin-bottom: 18px;
   flex-shrink: 0;
 }
 
@@ -132,26 +138,55 @@ body {
   letter-spacing: 0.2em;
 }
 
-/* Separate Cards in a Horizontal Scroll Row */
-.re-row {
-  flex: 1 1 auto;
-  min-width: 0;
-  min-height: 0;
+.carousel-controls {
   display: flex;
-  flex-direction: row;
-  gap: 18px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x proximity;
-  scrollbar-color: #0a0a0a #ffffff;
-  scrollbar-width: thin;
-  padding-bottom: 4px;
+  align-items: center;
+  gap: 12px;
 }
 
-.re-card {
-  flex: 0 0 320px;
+.step-btn {
+  appearance: none;
+  width: 28px;
+  height: 24px;
+  border: 1px solid #0a0a0a;
+  background: #ffffff;
+  color: #0a0a0a;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.step-btn:hover {
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+/* Edge-to-Edge Horizontal Carousel (cards bleed off screen) */
+.carousel {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  padding: 0 max(28px, calc((100% - 1180px) / 2 + 28px));
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: 0 0 min(420px, 78vw);
   height: 100%;
-  padding: 24px;
+  padding: 26px;
   background: #ffffff;
   color: #0a0a0a;
   border: 1px solid #0a0a0a;
@@ -160,7 +195,7 @@ body {
   gap: 10px;
 }
 
-.re-overview {
+.overview-slide {
   grid-template-rows: auto auto auto minmax(0, 1fr) auto;
 }
 
@@ -175,7 +210,7 @@ body {
 
 .card-title {
   margin: 0;
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 400;
   letter-spacing: 0.12em;
 }
@@ -262,6 +297,9 @@ body {
 
 /* Ledger Tables */
 .table-box {
+  max-width: 1180px;
+  width: calc(100% - 56px);
+  margin: 0 auto;
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
@@ -290,6 +328,9 @@ th {
 
 /* Footer */
 .footer {
+  max-width: 1180px;
+  width: calc(100% - 56px);
+  margin: 0 auto;
   display: flex;
   justify-content: space-between;
   gap: 12px;
@@ -301,16 +342,20 @@ th {
 }
 
 @media (max-width: 860px) {
-  html,
-  body,
-  .app {
-    height: auto;
-    min-height: 100dvh;
-    overflow: auto;
+  .masthead,
+  .panel-head,
+  .table-box,
+  .footer {
+    width: calc(100% - 32px);
   }
 
-  .re-card {
-    flex: 0 0 85vw;
-    height: auto;
+  .carousel {
+    padding: 0 16px;
+    gap: 16px;
+  }
+
+  .slide {
+    flex: 0 0 84vw;
+    padding: 20px;
   }
 }
