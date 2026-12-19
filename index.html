@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light only" />
   <title>CAPITAL &amp; ASSETS — LEDGER</title>
-  <link rel="stylesheet" href="./styles.css?v=10" />
+  <link rel="stylesheet" href="./styles.css?v=11" />
 </head>
 <body>
   <div class="app">
@@ -37,48 +37,50 @@
           </div>
         </div>
 
-        <div class="carousel" id="reCarousel" aria-label="Real Estate Carousel">
-          <aside class="slide overview-slide" aria-label="Real Estate Overview">
-            <div class="slide-body">
-              <div class="card-top">
-                <span class="meta">PORTFOLIO</span>
-                <span class="meta">OVERVIEW</span>
-              </div>
-              <h3 class="card-title">REAL ESTATE</h3>
-              <div class="card-sub">04 TOTAL SLOTS</div>
+        <div class="carousel-viewport" aria-label="Real Estate Carousel">
+          <div class="carousel-track" id="reTrack">
+            <aside class="slide overview-slide" aria-label="Real Estate Overview">
+              <div class="slide-body">
+                <div class="card-top">
+                  <span class="meta">PORTFOLIO</span>
+                  <span class="meta">OVERVIEW</span>
+                </div>
+                <h3 class="card-title">REAL ESTATE</h3>
+                <div class="card-sub">04 TOTAL SLOTS</div>
 
-              <div class="overview-split">
-                <dl class="card-stats">
-                  <div>
-                    <dt class="meta">ACTIVE</dt>
-                    <dd>02</dd>
-                  </div>
-                  <div>
-                    <dt class="meta">COMING SOON</dt>
-                    <dd>02</dd>
-                  </div>
-                  <div>
-                    <dt class="meta">MARKETS</dt>
-                    <dd>MKE / BKN</dd>
-                  </div>
-                  <div>
-                    <dt class="meta">MONTHLY RENT</dt>
-                    <dd id="reTotalRent">&mdash;</dd>
-                  </div>
-                </dl>
+                <div class="overview-split">
+                  <dl class="card-stats">
+                    <div>
+                      <dt class="meta">ACTIVE</dt>
+                      <dd>02</dd>
+                    </div>
+                    <div>
+                      <dt class="meta">COMING SOON</dt>
+                      <dd>02</dd>
+                    </div>
+                    <div>
+                      <dt class="meta">MARKETS</dt>
+                      <dd>MKE / BKN</dd>
+                    </div>
+                    <div>
+                      <dt class="meta">MONTHLY RENT</dt>
+                      <dd id="reTotalRent">&mdash;</dd>
+                    </div>
+                  </dl>
 
-                <div class="overview-notes">
-                  <span class="meta">ALLOCATION</span>
-                  <p>Milwaukee, WI and Brooklyn, NY are active; two acquisition slots are reserved for upcoming properties.</p>
+                  <div class="overview-notes">
+                    <span class="meta">ALLOCATION</span>
+                    <p>Milwaukee, WI and Brooklyn, NY are active; two acquisition slots are reserved for upcoming properties.</p>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="overview-foot">
-              <span class="meta">SLOTS</span>
-              <span>P-01 MILWAUKEE &middot; P-02 BROOKLYN &middot; P-03 TBD &middot; P-04 TBD</span>
-            </div>
-          </aside>
+              <div class="overview-foot">
+                <span class="meta">SLOTS</span>
+                <span>P-01 MILWAUKEE &middot; P-02 BROOKLYN &middot; P-03 TBD &middot; P-04 TBD</span>
+              </div>
+            </aside>
+          </div>
         </div>
       </section>
 
@@ -283,7 +285,7 @@
       }
     ];
 
-    const carousel = document.getElementById("reCarousel");
+    const track = document.getElementById("reTrack");
     const counter = document.getElementById("reCounter");
     const prevBtn = document.getElementById("rePrev");
     const nextBtn = document.getElementById("reNext");
@@ -343,29 +345,17 @@
         flashSaved();
       });
 
-      carousel.appendChild(card);
+      track.appendChild(card);
     });
 
-    const slides = () => Array.from(carousel.querySelectorAll(".slide"));
+    const slides = () => Array.from(track.querySelectorAll(".slide"));
     let activeIndex = 0;
-    let scrollTick = null;
 
-    function syncCounter() {
+    function goToSlide(idx) {
       const list = slides();
-      const center = carousel.scrollLeft + carousel.clientWidth / 2;
-      let closest = 0;
-      let best = Infinity;
+      activeIndex = Math.max(0, Math.min(list.length - 1, idx));
+      track.style.transform = `translateX(-${activeIndex * 100}%)`;
 
-      list.forEach((slide, idx) => {
-        const mid = slide.offsetLeft + slide.offsetWidth / 2;
-        const dist = Math.abs(mid - center);
-        if (dist < best) {
-          best = dist;
-          closest = idx;
-        }
-      });
-
-      activeIndex = closest;
       const total = String(list.length).padStart(2, "0");
       const current = String(activeIndex + 1).padStart(2, "0");
       counter.textContent = `${current} / ${total}`;
@@ -373,25 +363,20 @@
       nextBtn.disabled = activeIndex === list.length - 1;
     }
 
-    function goToSlide(idx) {
-      const list = slides();
-      const clamped = Math.max(0, Math.min(list.length - 1, idx));
-      const target = list[clamped];
-      const targetLeft = target.offsetLeft - (carousel.clientWidth - target.offsetWidth) / 2;
-      carousel.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
-      activeIndex = clamped;
-      syncCounter();
-    }
-
     prevBtn.addEventListener("click", () => goToSlide(activeIndex - 1));
     nextBtn.addEventListener("click", () => goToSlide(activeIndex + 1));
 
-    carousel.addEventListener("scroll", () => {
-      if (scrollTick) cancelAnimationFrame(scrollTick);
-      scrollTick = requestAnimationFrame(syncCounter);
+    let touchStartX = 0;
+    track.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    track.addEventListener("touchend", (e) => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 50) {
+        goToSlide(activeIndex + (diff > 0 ? 1 : -1));
+      }
     }, { passive: true });
 
-    window.addEventListener("resize", () => goToSlide(activeIndex));
     goToSlide(0);
 
     tabs.forEach((tab) => {
