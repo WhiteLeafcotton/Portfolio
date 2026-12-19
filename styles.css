@@ -184,15 +184,15 @@ body {
 }
 
 .slide {
-  flex: 0 0 min(420px, 78vw);
+  flex: 0 0 min(980px, calc(100% - 96px));
   height: 100%;
-  padding: 26px;
+  padding: 32px 36px;
   background: #ffffff;
   color: #0a0a0a;
   border: 1px solid #0a0a0a;
   scroll-snap-align: start;
   display: grid;
-  gap: 10px;
+  gap: 14px;
 }
 
 .overview-slide {
@@ -355,7 +355,7 @@ th {
   }
 
   .slide {
-    flex: 0 0 84vw;
-    padding: 20px;
+    flex: 0 0 88vw;
+    padding: 22px;
   }
 }
