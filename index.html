@@ -5,30 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light only" />
   <title>CAPITAL &amp; ASSETS — LEDGER</title>
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
 <body>
-  <div class="page">
+  <div class="app">
     <header class="masthead">
       <div class="masthead-bar">
         <span class="meta">INDEX / PORTFOLIO</span>
         <span id="saveStatus" class="meta status">SAVED</span>
       </div>
       <h1>CAPITAL &amp; ASSETS</h1>
-      <nav class="nav" aria-label="Investment Categories">
-        <a href="#real-estate">01. REAL ESTATE</a>
-        <a href="#stocks">02. STOCKS</a>
-        <a href="#etfs">03. ETFs</a>
-        <a href="#crypto">04. CRYPTO</a>
-        <a href="#minerals">05. MINERALS</a>
-        <a href="#reserves">06. RESERVES</a>
+      <nav class="tabs" role="tablist" aria-label="Investment Categories">
+        <button class="tab is-active" role="tab" aria-selected="true" data-tab="real-estate">01. REAL ESTATE</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="stocks">02. STOCKS</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="etfs">03. ETFs</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="crypto">04. CRYPTO</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="minerals">05. MINERALS</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="reserves">06. RESERVES</button>
       </nav>
     </header>
 
-    <main>
+    <main class="stage">
       <!-- 01. REAL ESTATE -->
-      <section class="section" id="real-estate">
-        <div class="section-head">
+      <section class="panel is-active" id="panel-real-estate" role="tabpanel">
+        <div class="panel-head">
           <h2>01. REAL ESTATE</h2>
           <span class="meta">02 ACTIVE / 02 COMING SOON</span>
         </div>
@@ -36,12 +36,12 @@
       </section>
 
       <!-- 02. STOCKS -->
-      <section class="section" id="stocks">
-        <div class="section-head">
+      <section class="panel" id="panel-stocks" role="tabpanel" hidden>
+        <div class="panel-head">
           <h2>02. STOCKS</h2>
           <span class="meta">EQUITIES</span>
         </div>
-        <div class="table-wrap">
+        <div class="table-box">
           <table>
             <thead>
               <tr>
@@ -64,12 +64,12 @@
       </section>
 
       <!-- 03. ETFs -->
-      <section class="section" id="etfs">
-        <div class="section-head">
+      <section class="panel" id="panel-etfs" role="tabpanel" hidden>
+        <div class="panel-head">
           <h2>03. ETFs</h2>
           <span class="meta">FUNDS &amp; INDICES</span>
         </div>
-        <div class="table-wrap">
+        <div class="table-box">
           <table>
             <thead>
               <tr>
@@ -92,12 +92,12 @@
       </section>
 
       <!-- 04. CRYPTO -->
-      <section class="section" id="crypto">
-        <div class="section-head">
+      <section class="panel" id="panel-crypto" role="tabpanel" hidden>
+        <div class="panel-head">
           <h2>04. CRYPTO</h2>
           <span class="meta">DIGITAL ASSETS</span>
         </div>
-        <div class="table-wrap">
+        <div class="table-box">
           <table>
             <thead>
               <tr>
@@ -120,12 +120,12 @@
       </section>
 
       <!-- 05. MINERALS -->
-      <section class="section" id="minerals">
-        <div class="section-head">
+      <section class="panel" id="panel-minerals" role="tabpanel" hidden>
+        <div class="panel-head">
           <h2>05. MINERALS</h2>
           <span class="meta">METALS &amp; RIGHTS</span>
         </div>
-        <div class="table-wrap">
+        <div class="table-box">
           <table>
             <thead>
               <tr>
@@ -148,12 +148,12 @@
       </section>
 
       <!-- 06. RESERVES -->
-      <section class="section" id="reserves">
-        <div class="section-head">
+      <section class="panel" id="panel-reserves" role="tabpanel" hidden>
+        <div class="panel-head">
           <h2>06. RESERVES</h2>
           <span class="meta">LIQUID CAPITAL</span>
         </div>
-        <div class="table-wrap">
+        <div class="table-box">
           <table>
             <thead>
               <tr>
@@ -234,6 +234,8 @@
 
     const grid = document.getElementById("propertyGrid");
     const statusEl = document.getElementById("saveStatus");
+    const tabs = document.querySelectorAll(".tab");
+    const panels = document.querySelectorAll(".panel");
     let timer;
 
     function flashSaved() {
@@ -277,6 +279,24 @@
       });
 
       grid.appendChild(card);
+    });
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const targetId = "panel-" + tab.dataset.tab;
+
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", active);
+        });
+
+        panels.forEach((panel) => {
+          const active = panel.id === targetId;
+          panel.classList.toggle("is-active", active);
+          panel.hidden = !active;
+        });
+      });
     });
   </script>
 </body>
