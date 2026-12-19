@@ -146,18 +146,27 @@ body {
 
 .step-btn {
   appearance: none;
-  width: 28px;
-  height: 24px;
+  min-height: 24px;
+  padding: 0 10px;
   border: 1px solid #0a0a0a;
   background: #ffffff;
   color: #0a0a0a;
   font-family: "Courier New", Courier, monospace;
-  font-size: 12px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   line-height: 1;
   cursor: pointer;
 }
 
-.step-btn:hover:not(:disabled) {
+.carousel-controls .step-btn {
+  width: 28px;
+  height: 24px;
+  padding: 0;
+}
+
+.step-btn:hover:not(:disabled),
+.step-btn[aria-pressed="true"] {
   background: #0a0a0a;
   color: #ffffff;
 }
@@ -190,13 +199,15 @@ body {
   flex: 0 0 100%;
   width: 100%;
   height: 100%;
-  padding: 32px 40px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 28px 36px;
   background: #ffffff;
   color: #0a0a0a;
   border: 1px solid #0a0a0a;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: 20px;
+  grid-template-rows: auto minmax(120px, 1fr);
+  gap: 18px;
 }
 
 .slide-body {
@@ -208,10 +219,12 @@ body {
 .card-top {
   display: flex;
   justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .card-title {
-  margin: 4px 0 0;
+  margin: 2px 0 0;
   font-size: 26px;
   font-weight: 400;
   letter-spacing: 0.14em;
@@ -219,7 +232,7 @@ body {
 
 .card-sub {
   font-size: 12px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   color: #555555;
 }
 
@@ -228,14 +241,25 @@ body {
   color: #666666;
 }
 
+.payoff-bar {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid #d4d4d4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 /* Balanced Overview Layout */
 .overview-split {
-  margin-top: 14px;
+  margin-top: 12px;
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: 32px;
   align-items: start;
-  padding: 20px 0;
+  padding: 18px 0;
   border-top: 1px solid #d4d4d4;
   border-bottom: 1px solid #d4d4d4;
 }
@@ -244,14 +268,14 @@ body {
   margin: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px 28px;
+  gap: 18px 24px;
 }
 
 .card-stats dd,
 .card-metrics dd {
-  margin: 6px 0 0;
-  font-size: 18px;
-  letter-spacing: 0.06em;
+  margin: 4px 0 0;
+  font-size: 17px;
+  letter-spacing: 0.05em;
 }
 
 .overview-notes p {
@@ -275,26 +299,82 @@ body {
 }
 
 .card-metrics {
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  padding: 16px 0;
+  gap: 16px 24px;
+  padding: 14px 0;
   border-top: 1px solid #d4d4d4;
   border-bottom: 1px solid #d4d4d4;
 }
 
-.card-notes {
-  min-height: 0;
+/* Structured Balance & Obligation Ledger */
+.ledger-slot {
+  margin-top: 4px;
+}
+
+.card-ledger {
+  margin: 0;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid #d4d4d4;
+  border-left: 1px solid #d4d4d4;
+}
+
+.ledger-row {
+  padding: 10px 14px;
+  border-right: 1px solid #d4d4d4;
+  border-bottom: 1px solid #d4d4d4;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ledger-row dt {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #555555;
+}
+
+.ledger-row dd {
+  margin: 0;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ledger-amt {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ledger-row[data-mode="escrow"] {
+  background: #fafafa;
+}
+
+.ledger-row[data-mode="direct-promoted"] {
+  border-left: 2px solid #0a0a0a;
+}
+
+.ledger-row[data-mode="paid-off"] dd {
+  color: #666666;
+}
+
+.card-notes {
+  min-height: 110px;
+  display: grid;
+  grid-template-rows: auto minmax(90px, 1fr);
   gap: 8px;
 }
 
 .card-notes textarea {
   width: 100%;
   height: 100%;
-  min-height: 0;
+  min-height: 90px;
   padding: 12px 14px;
   background: #ffffff;
   color: #0a0a0a;
@@ -317,7 +397,7 @@ body {
   margin: 0 auto;
   flex: 1 1 auto;
   min-height: 0;
-  overflow: hidden;
+  overflow: auto;
   border-top: 1px solid #0a0a0a;
 }
 
@@ -368,11 +448,20 @@ th {
   }
 
   .slide {
-    padding: 22px;
+    padding: 20px;
   }
 
-  .overview-split {
+  .overview-split,
+  .card-ledger {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 14px;
+  }
+
+  .card-ledger {
+    border: 0;
+  }
+
+  .ledger-row {
+    border: 1px solid #d4d4d4;
   }
 }
