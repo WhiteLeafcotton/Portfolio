@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light only" />
   <title>CAPITAL &amp; ASSETS — LEDGER</title>
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body>
   <div class="app">
@@ -30,9 +30,45 @@
       <section class="panel is-active" id="panel-real-estate" role="tabpanel">
         <div class="panel-head">
           <h2>01. REAL ESTATE</h2>
-          <span class="meta">02 ACTIVE / 02 COMING SOON</span>
+          <span class="meta">02 ACTIVE / 02 COMING SOON — SCROLL CARDS &rarr;</span>
         </div>
-        <div class="property-grid" id="propertyGrid"></div>
+
+        <div class="re-layout">
+          <aside class="re-overview" aria-label="Real Estate Overview">
+            <div class="overview-top">
+              <span class="meta">PORTFOLIO</span>
+              <span class="meta">OVERVIEW</span>
+            </div>
+            <h3 class="overview-title">REAL ESTATE</h3>
+            <div class="overview-sub">4 TOTAL SLOTS</div>
+
+            <dl class="overview-stats">
+              <div>
+                <dt class="meta">ACTIVE</dt>
+                <dd>02</dd>
+              </div>
+              <div>
+                <dt class="meta">COMING SOON</dt>
+                <dd>02</dd>
+              </div>
+              <div>
+                <dt class="meta">MARKETS</dt>
+                <dd>MKE / BKN</dd>
+              </div>
+              <div>
+                <dt class="meta">MONTHLY RENT</dt>
+                <dd id="reTotalRent">&mdash;</dd>
+              </div>
+            </dl>
+
+            <div class="overview-notes">
+              <span class="meta">ALLOCATION</span>
+              <p>Milwaukee, WI and Brooklyn, NY active; two acquisition slots reserved for upcoming deals.</p>
+            </div>
+          </aside>
+
+          <div class="property-rail" id="propertyRail" aria-label="Properties"></div>
+        </div>
       </section>
 
       <!-- 02. STOCKS -->
@@ -53,7 +89,7 @@
             </thead>
             <tbody>
               <tr>
-                <td>—</td>
+                <td>&mdash;</td>
                 <td>Add equity position</td>
                 <td>0</td>
                 <td>Edit in index.html</td>
@@ -81,7 +117,7 @@
             </thead>
             <tbody>
               <tr>
-                <td>—</td>
+                <td>&mdash;</td>
                 <td>Add ETF position</td>
                 <td>0</td>
                 <td>Edit in index.html</td>
@@ -109,7 +145,7 @@
             </thead>
             <tbody>
               <tr>
-                <td>—</td>
+                <td>&mdash;</td>
                 <td>Cold storage / exchange</td>
                 <td>0</td>
                 <td>Edit in index.html</td>
@@ -137,7 +173,7 @@
             </thead>
             <tbody>
               <tr>
-                <td>—</td>
+                <td>&mdash;</td>
                 <td>Bullion / mineral rights</td>
                 <td>0</td>
                 <td>Edit in index.html</td>
@@ -167,13 +203,13 @@
               <tr>
                 <td>OPERATING</td>
                 <td>Property maintenance &amp; taxes</td>
-                <td>—</td>
+                <td>&mdash;</td>
                 <td>ACTIVE</td>
               </tr>
               <tr>
                 <td>ACQUISITION</td>
                 <td>Properties 03 &amp; 04</td>
-                <td>—</td>
+                <td>&mdash;</td>
                 <td>COMING SOON</td>
               </tr>
             </tbody>
@@ -198,6 +234,7 @@
         status: "ACTIVE",
         valuation: "—",
         rent: "—",
+        rentNumeric: null,
         placeholder: "Mortgage, lease, tax, maintenance..."
       },
       {
@@ -208,6 +245,7 @@
         status: "ACTIVE",
         valuation: "—",
         rent: "—",
+        rentNumeric: null,
         placeholder: "Co-op/HOA, lease, tax, maintenance..."
       },
       {
@@ -218,6 +256,7 @@
         status: "COMING SOON",
         valuation: "—",
         rent: "—",
+        rentNumeric: null,
         placeholder: "Target market, budget, underwriting..."
       },
       {
@@ -228,11 +267,13 @@
         status: "COMING SOON",
         valuation: "—",
         rent: "—",
+        rentNumeric: null,
         placeholder: "Target market, budget, underwriting..."
       }
     ];
 
-    const grid = document.getElementById("propertyGrid");
+    const rail = document.getElementById("propertyRail");
+    const rentTotalEl = document.getElementById("reTotalRent");
     const statusEl = document.getElementById("saveStatus");
     const tabs = document.querySelectorAll(".tab");
     const panels = document.querySelectorAll(".panel");
@@ -242,6 +283,14 @@
       statusEl.classList.add("is-visible");
       clearTimeout(timer);
       timer = setTimeout(() => statusEl.classList.remove("is-visible"), 1500);
+    }
+
+    const numericRents = properties
+      .map((p) => p.rentNumeric)
+      .filter((v) => typeof v === "number" && !Number.isNaN(v));
+    if (numericRents.length > 0) {
+      const sum = numericRents.reduce((a, b) => a + b, 0);
+      rentTotalEl.textContent = "$" + sum.toLocaleString();
     }
 
     properties.forEach((prop) => {
@@ -278,7 +327,7 @@
         flashSaved();
       });
 
-      grid.appendChild(card);
+      rail.appendChild(card);
     });
 
     tabs.forEach((tab) => {
