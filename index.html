@@ -46,7 +46,7 @@
                   <span class="meta">OVERVIEW</span>
                 </div>
                 <h3 class="card-title">REAL ESTATE</h3>
-                <div class="card-sub">04 TOTAL SLOTS</div>
+                <div class="card-sub">04 TOTAL SLOTS &middot; ESCROW-AWARE LEDGER</div>
 
                 <div class="overview-split">
                   <dl class="card-stats">
@@ -59,25 +59,25 @@
                       <dd>02</dd>
                     </div>
                     <div>
-                      <dt class="meta">MARKETS</dt>
-                      <dd>MKE / BKN</dd>
+                      <dt class="meta">PORTFOLIO DEBT</dt>
+                      <dd id="reTotalDebt">$224,190</dd>
                     </div>
                     <div>
-                      <dt class="meta">MONTHLY RENT</dt>
-                      <dd id="reTotalRent">&mdash;</dd>
+                      <dt class="meta">MODEL EXPENSE</dt>
+                      <dd id="reTotalRent">$353.43</dd>
                     </div>
                   </dl>
 
                   <div class="overview-notes">
-                    <span class="meta">ALLOCATION</span>
-                    <p>Milwaukee, WI and Brooklyn, NY are active; two acquisition slots are reserved for upcoming properties.</p>
+                    <span class="meta">ALLOCATION &amp; POST-PAYOFF</span>
+                    <p>Milwaukee, WI (P-01) and Brooklyn, NY (P-02, Tried Stone LLC) are active; Kings County tax and hazard stay visible under escrow so post-payoff costs are already modeled.</p>
                   </div>
                 </div>
               </div>
 
               <div class="overview-foot">
                 <span class="meta">SLOTS</span>
-                <span>P-01 MILWAUKEE &middot; P-02 BROOKLYN &middot; P-03 TBD &middot; P-04 TBD</span>
+                <span>P-01 MILWAUKEE &middot; P-02 BROOKLYN (UWM ESCROW) &middot; P-03 TBD &middot; P-04 TBD</span>
               </div>
             </aside>
           </div>
@@ -215,7 +215,7 @@
             <tbody>
               <tr>
                 <td>OPERATING</td>
-                <td>Property maintenance &amp; taxes</td>
+                <td>Property maintenance, HOA &amp; Metergy</td>
                 <td>&mdash;</td>
                 <td>ACTIVE</td>
               </tr>
@@ -248,18 +248,30 @@
         valuation: "—",
         rent: "—",
         rentNumeric: null,
+        mortgageNumeric: null,
+        ledgerLines: [
+          { label: "OWNERSHIP", value: "Active — verify loan terms" },
+          { label: "DIRECT BILLS", value: "Verify taxes, insurance & utilities" }
+        ],
         placeholder: "Mortgage, lease, tax, maintenance..."
       },
       {
         id: "bk-01",
         code: "P-02",
         title: "BROOKLYN",
-        location: "BROOKLYN, NY",
-        status: "ACTIVE",
-        valuation: "—",
-        rent: "—",
-        rentNumeric: null,
-        placeholder: "Co-op/HOA, lease, tax, maintenance..."
+        location: "1019 VAN SICLEN AVE, BLDG 9, UNIT 6A · KINGS COUNTY, NY · 427 SF STUDIO",
+        status: "OWNED · MORTGAGED",
+        valuation: "$298,079 PROJ. ($249,100 PUR. 05/2023)",
+        rent: "$353.43/MO MODEL (6.62% CAP)",
+        rentNumeric: 353.43,
+        mortgageNumeric: 224190,
+        ledgerLines: [
+          { label: "ENTITY / LENDER", value: "Tried Stone LLC · UWM $224,190 (30-yr, 6.999%)" },
+          { label: "DIRECT BILLS", value: "HOA (ClickPay) · Electric (Metergy — check arrears/plan)" },
+          { label: "ESCROW (PAYOFF-READY)", value: "Kings County Tax (annual, via escrow) · Hazard Ins. (annual, via escrow)" },
+          { label: "RISK / DOCS", value: "2025 condo common-charges lien/dispute · Housing counselor ref" }
+        ],
+        placeholder: "Verify P&I, ClickPay HOA, Metergy balance, annual tax/hazard bills..."
       },
       {
         id: "tbd-03",
@@ -270,6 +282,8 @@
         valuation: "—",
         rent: "—",
         rentNumeric: null,
+        mortgageNumeric: null,
+        ledgerLines: [],
         placeholder: "Target market, budget, underwriting..."
       },
       {
@@ -281,6 +295,8 @@
         valuation: "—",
         rent: "—",
         rentNumeric: null,
+        mortgageNumeric: null,
+        ledgerLines: [],
         placeholder: "Target market, budget, underwriting..."
       }
     ];
@@ -290,6 +306,7 @@
     const prevBtn = document.getElementById("rePrev");
     const nextBtn = document.getElementById("reNext");
     const rentTotalEl = document.getElementById("reTotalRent");
+    const debtTotalEl = document.getElementById("reTotalDebt");
     const statusEl = document.getElementById("saveStatus");
     const tabs = document.querySelectorAll(".tab");
     const panels = document.querySelectorAll(".panel");
@@ -306,13 +323,27 @@
       .filter((v) => typeof v === "number" && !Number.isNaN(v));
     if (numericRents.length > 0) {
       const sum = numericRents.reduce((a, b) => a + b, 0);
-      rentTotalEl.textContent = "$" + sum.toLocaleString();
+      rentTotalEl.textContent = "$" + sum.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    const numericDebt = properties
+      .map((p) => p.mortgageNumeric)
+      .filter((v) => typeof v === "number" && !Number.isNaN(v));
+    if (numericDebt.length > 0) {
+      const debtSum = numericDebt.reduce((a, b) => a + b, 0);
+      debtTotalEl.textContent = "$" + debtSum.toLocaleString();
     }
 
     properties.forEach((prop) => {
       const saved = localStorage.getItem("prop_note_" + prop.id) || "";
       const card = document.createElement("article");
-      card.className = "slide prop-card" + (prop.status !== "ACTIVE" ? " is-pending" : "");
+      card.className = "slide prop-card" + (prop.status === "COMING SOON" ? " is-pending" : "");
+
+      const ledgerHtml = prop.ledgerLines.length
+        ? `<dl class="card-ledger">${prop.ledgerLines
+            .map((line) => `<div><dt class="meta">${line.label}</dt><dd>${line.value}</dd></div>`)
+            .join("")}</dl>`
+        : "";
 
       card.innerHTML = `
         <div class="slide-body">
@@ -328,10 +359,11 @@
               <dd>${prop.valuation}</dd>
             </div>
             <div>
-              <dt class="meta">MONTHLY RENT</dt>
+              <dt class="meta">MONTHLY EXPENSE / RENT</dt>
               <dd>${prop.rent}</dd>
             </div>
           </dl>
+          ${ledgerHtml}
         </div>
         <div class="card-notes">
           <label class="meta" for="note_${prop.id}">NOTES</label>
