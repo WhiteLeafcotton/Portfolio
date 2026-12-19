@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light only" />
   <title>CAPITAL &amp; ASSETS — LEDGER</title>
-  <link rel="stylesheet" href="./styles.css?v=6" />
+  <link rel="stylesheet" href="./styles.css?v=7" />
 </head>
 <body>
   <div class="app">
@@ -30,17 +30,21 @@
       <section class="panel is-active" id="panel-real-estate" role="tabpanel">
         <div class="panel-head">
           <h2>01. REAL ESTATE</h2>
-          <span class="meta">02 ACTIVE / 02 COMING SOON — SCROLL CARDS &rarr;</span>
+          <div class="carousel-controls">
+            <span class="meta" id="reCounter">01 / 05</span>
+            <button type="button" class="step-btn" id="rePrev" aria-label="Previous card">&larr;</button>
+            <button type="button" class="step-btn" id="reNext" aria-label="Next card">&rarr;</button>
+          </div>
         </div>
 
-        <div class="re-row" id="reRow" aria-label="Real Estate Overview and Properties">
-          <aside class="re-card re-overview" aria-label="Real Estate Overview">
+        <div class="carousel" id="reCarousel" aria-label="Real Estate Carousel">
+          <aside class="slide overview-slide" aria-label="Real Estate Overview">
             <div class="card-top">
               <span class="meta">PORTFOLIO</span>
               <span class="meta">OVERVIEW</span>
             </div>
             <h3 class="card-title">REAL ESTATE</h3>
-            <div class="card-sub">4 TOTAL SLOTS</div>
+            <div class="card-sub">04 TOTAL SLOTS</div>
 
             <dl class="card-stats">
               <div>
@@ -63,7 +67,7 @@
 
             <div class="overview-foot">
               <span class="meta">ALLOCATION</span>
-              <p>Milwaukee, WI and Brooklyn, NY active; two acquisition slots reserved for upcoming deals.</p>
+              <p>Milwaukee, WI and Brooklyn, NY active; two slots reserved for upcoming acquisitions.</p>
             </div>
           </aside>
         </div>
@@ -218,7 +222,7 @@
 
     <footer class="footer">
       <span>CAPITAL &amp; ASSETS</span>
-      <span>NOTES SAVE LOCALLY IN BROWSER</span>
+      <span>SWIPE OR USE ARROWS</span>
     </footer>
   </div>
 
@@ -270,7 +274,10 @@
       }
     ];
 
-    const reRow = document.getElementById("reRow");
+    const carousel = document.getElementById("reCarousel");
+    const counter = document.getElementById("reCounter");
+    const prevBtn = document.getElementById("rePrev");
+    const nextBtn = document.getElementById("reNext");
     const rentTotalEl = document.getElementById("reTotalRent");
     const statusEl = document.getElementById("saveStatus");
     const tabs = document.querySelectorAll(".tab");
@@ -294,7 +301,7 @@
     properties.forEach((prop) => {
       const saved = localStorage.getItem("prop_note_" + prop.id) || "";
       const card = document.createElement("article");
-      card.className = "re-card prop-card" + (prop.status !== "ACTIVE" ? " is-pending" : "");
+      card.className = "slide prop-card" + (prop.status !== "ACTIVE" ? " is-pending" : "");
 
       card.innerHTML = `
         <div class="card-top">
@@ -325,8 +332,65 @@
         flashSaved();
       });
 
-      reRow.appendChild(card);
+      carousel.appendChild(card);
     });
+
+    const slides = () => Array.from(carousel.querySelectorAll(".slide"));
+
+    function updateCounter() {
+      const list = slides();
+      const scrollLeft = carousel.scrollLeft;
+      let closestIdx = 0;
+      let minDist = Infinity;
+
+      list.forEach((slide, idx) => {
+        const dist = Math.abs(slide.offsetLeft - carousel.offsetLeft - scrollLeft);
+        if (dist < minDist) {
+          minDist = dist;
+          closestIdx = idx;
+        }
+      });
+
+      const total = String(list.length).padStart(2, "0");
+      const current = String(closestIdx + 1).padStart(2, "0");
+      counter.textContent = `${current} / ${total}`;
+    }
+
+    function stepSlide(dir) {
+      const list = slides();
+      const scrollLeft = carousel.scrollLeft;
+      let currentIdx = 0;
+      let minDist = Infinity;
+
+      list.forEach((slide, idx) => {
+        const dist = Math.abs(slide.offsetLeft - carousel.offsetLeft - scrollLeft);
+        if (dist < minDist) {
+          minDist = dist;
+          currentIdx = idx;
+        }
+      });
+
+      const nextIdx = Math.max(0, Math.min(list.length - 1, currentIdx + dir));
+      const target = list[nextIdx];
+      carousel.scrollTo({
+        left: target.offsetLeft - carousel.offsetLeft,
+        behavior: "smooth"
+      });
+    }
+
+    prevBtn.addEventListener("click", () => stepSlide(-1));
+    nextBtn.addEventListener("click", () => stepSlide(1));
+    carousel.addEventListener("scroll", updateCounter, { passive: true });
+
+    // Translate vertical mouse wheel into horizontal carousel movement
+    carousel.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        carousel.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+
+    updateCounter();
 
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
