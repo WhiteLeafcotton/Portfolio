@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio & Property Hub</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #4ade80;
+      --amber: #fbbf24;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+    }
+
+    .stat-sub {
+      font-size: 0.85rem;
+      color: var(--green);
+      margin-top: 0.25rem;
+    }
+
+    /* Section Headers */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+    }
+
+    /* Property Grid */
+    .property-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .property-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .property-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .property-card.coming-soon {
+      border-style: dashed;
+      opacity: 0.8;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .property-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .property-location {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge.active {
+      background: rgba(74, 222, 128, 0.15);
+      color: var(--green);
+    }
+
+    .badge.soon {
+      background: rgba(251, 191, 36, 0.15);
+      color: var(--amber);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin: 1rem 0;
+      padding: 0.9rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .metric-val {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .notes-box label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .notes-box textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem;
+      font-size: 0.85rem;
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .notes-box textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Investments Table */
+    .table-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .save-status {
+      font-size: 0.85rem;
+      color: var(--green);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .save-status.visible {
+      opacity: 1;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Financial & Property Hub</h1>
+        <p>Centralized management for real estate properties and investment holdings.</p>
+      </div>
+      <span id="saveStatus" class="save-status">Saved to browser</span>
+    </header>
+
+    <!-- Portfolio Summary -->
+    <section class="summary-grid">
+      <div class="stat-card">
+        <div class="stat-label">Active Properties</div>
+        <div class="stat-value">2 / 4</div>
+        <div class="stat-sub">2 Coming Soon</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Est. Property Equity</div>
+        <div class="stat-value" id="totalEquity">$--</div>
+        <div class="stat-sub">Update values in cards below</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Monthly Rent Roll</div>
+        <div class="stat-value" id="totalRent">$--</div>
+        <div class="stat-sub">Active leases</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Other Investments</div>
+        <div class="stat-value">$--</div>
+        <div class="stat-sub">Brokerage, Savings & Reserve</div>
+      </div>
+    </section>
+
+    <!-- Property Management Section -->
+    <div class="section-header">
+      <h2>Property Portfolio</h2>
+    </div>
+
+    <section class="property-grid" id="propertyGrid">
+      <!-- Property cards are rendered by JavaScript below -->
+    </section>
+
+    <!-- Investments Overview Section -->
+    <div class="section-header">
+      <h2>Investment Accounts & Reserves</h2>
+    </div>
+
+    <section class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Account / Asset</th>
+            <th>Category</th>
+            <th>Allocation</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Operating & Maintenance Reserve</td>
+            <td>Cash / High-Yield</td>
+            <td>--</td>
+            <td><span class="badge active">Active</span></td>
+          </tr>
+          <tr>
+            <td>Brokerage / Equities</td>
+            <td>Stocks & ETFs</td>
+            <td>--</td>
+            <td><span class="badge active">Active</span></td>
+          </tr>
+          <tr>
+            <td>Acquisition Fund (Properties 3 & 4)</td>
+            <td>Target Capital</td>
+            <td>--</td>
+            <td><span class="badge soon">Building</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      Notes entered on this page save locally in your browser. Update property numbers directly in <code>index.html</code> before pushing to GitHub to make them permanent across devices.
+    </footer>
+  </div>
+
+  <script>
+    // Edit your property details here before pushing to GitHub
+    const properties = [
+      {
+        id: "mke-01",
+        name: "Milwaukee Property",
+        location: "Milwaukee, WI",
+        status: "Active",
+        statusClass: "active",
+        estValue: 0,
+        monthlyRent: 0,
+        defaultNote: "Add tenant info, mortgage due date, or maintenance notes..."
+      },
+      {
+        id: "bk-01",
+        name: "Brooklyn Property",
+        location: "Brooklyn, NY",
+        status: "Active",
+        statusClass: "active",
+        estValue: 0,
+        monthlyRent: 0,
+        defaultNote: "Add HOA/coop info, lease renewal dates, or tax notes..."
+      },
+      {
+        id: "tbd-03",
+        name: "Property #3",
+        location: "Location TBD",
+        status: "Coming Soon",
+        statusClass: "soon",
+        estValue: 0,
+        monthlyRent: 0,
+        defaultNote: "Target market, acquisition budget, and checklist..."
+      },
+      {
+        id: "tbd-04",
+        name: "Property #4",
+        location: "Location TBD",
+        status: "Coming Soon",
+        statusClass: "soon",
+        estValue: 0,
+        monthlyRent: 0,
+        defaultNote: "Target market, acquisition budget, and checklist..."
+      }
+    ];
+
+    const grid = document.getElementById("propertyGrid");
+    const saveStatus = document.getElementById("saveStatus");
+
+    function showSaved() {
+      saveStatus.classList.add("visible");
+      setTimeout(() => saveStatus.classList.remove("visible"), 1800);
+    }
+
+    function formatCurrency(num) {
+      return num > 0 ? "$" + num.toLocaleString() : "$0";
+    }
+
+    function renderProperties() {
+      let equityTotal = 0;
+      let rentTotal = 0;
+
+      grid.innerHTML = "";
+
+      properties.forEach((prop) => {
+        equityTotal += prop.estValue;
+        rentTotal += prop.monthlyRent;
+
+        const savedNote = localStorage.getItem(`note_${prop.id}`) || "";
+
+        const card = document.createElement("div");
+        card.className = `property-card ${prop.statusClass === "soon" ? "coming-soon" : ""}`;
+
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <div>
+                <div class="property-title">${prop.name}</div>
+                <div class="property-location">${prop.location}</div>
+              </div>
+              <span class="badge ${prop.statusClass}">${prop.status}</span>
+            </div>
+
+            <div class="metrics">
+              <div>
+                <div class="metric-label">Est. Value</div>
+                <div class="metric-val">${formatCurrency(prop.estValue)}</div>
+              </div>
+              <div>
+                <div class="metric-label">Monthly Rent</div>
+                <div class="metric-val">${formatCurrency(prop.monthlyRent)}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="notes-box">
+            <label for="note_${prop.id}">Management Notes</label>
+            <textarea
+              id="note_${prop.id}"
+              placeholder="${prop.defaultNote}"
+            >${savedNote}</textarea>
+          </div>
+        `;
+
+        const textarea = card.querySelector("textarea");
+        textarea.addEventListener("input", (e) => {
+          localStorage.setItem(`note_${prop.id}`, e.target.value);
+          showSaved();
+        });
+
+        grid.appendChild(card);
+      });
+
+      document.getElementById("totalEquity").textContent = formatCurrency(equityTotal);
+      document.getElementById("totalRent").textContent = formatCurrency(rentTotal);
+    }
+
+    renderProperties();
+  </script>
+</body>
+</html>
