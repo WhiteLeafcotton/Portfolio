@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAPITAL & ASSETS — LEDGER</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="color-scheme" content="light only" />
+  <title>CAPITAL &amp; ASSETS — LEDGER</title>
+  <link rel="stylesheet" href="./styles.css?v=3" />
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="header-top">
-        <span class="label">INDEX / PORTFOLIO</span>
-        <span id="saveStatus" class="label status-indicator">SAVED</span>
+  <div class="page">
+    <header class="masthead">
+      <div class="masthead-bar">
+        <span class="meta">INDEX / PORTFOLIO</span>
+        <span id="saveStatus" class="meta status">SAVED</span>
       </div>
       <h1>CAPITAL &amp; ASSETS</h1>
-      <nav class="category-nav" aria-label="Investment Categories">
+      <nav class="nav" aria-label="Investment Categories">
         <a href="#real-estate">01. REAL ESTATE</a>
         <a href="#stocks">02. STOCKS</a>
         <a href="#etfs">03. ETFs</a>
@@ -24,136 +25,166 @@
       </nav>
     </header>
 
-    <!-- 01. Real Estate -->
-    <section class="category" id="real-estate">
-      <div class="section-head">
-        <h2>01. REAL ESTATE</h2>
-        <span class="label">02 ACTIVE / 02 PENDING</span>
-      </div>
-      <div class="property-grid" id="propertyGrid">
-        <!-- Rendered by JavaScript -->
-      </div>
-    </section>
+    <main>
+      <!-- 01. REAL ESTATE -->
+      <section class="section" id="real-estate">
+        <div class="section-head">
+          <h2>01. REAL ESTATE</h2>
+          <span class="meta">02 ACTIVE / 02 COMING SOON</span>
+        </div>
+        <div class="property-grid" id="propertyGrid"></div>
+      </section>
 
-    <!-- 02. Stocks -->
-    <section class="category" id="stocks">
-      <div class="section-head">
-        <h2>02. STOCKS</h2>
-        <span class="label">EQUITIES</span>
-      </div>
-      <div class="ledger">
-        <div class="ledger-row ledger-head">
-          <span>TICKER</span>
-          <span>HOLDING</span>
-          <span>SHARES</span>
-          <span>NOTES</span>
+      <!-- 02. STOCKS -->
+      <section class="section" id="stocks">
+        <div class="section-head">
+          <h2>02. STOCKS</h2>
+          <span class="meta">EQUITIES</span>
         </div>
-        <div class="ledger-row">
-          <span>—</span>
-          <span>Add position</span>
-          <span>0</span>
-          <span>Update in index.html</span>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>TICKER</th>
+                <th>HOLDING</th>
+                <th>SHARES</th>
+                <th>NOTES</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>—</td>
+                <td>Add equity position</td>
+                <td>0</td>
+                <td>Edit in index.html</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 03. ETFs -->
-    <section class="category" id="etfs">
-      <div class="section-head">
-        <h2>03. ETFs</h2>
-        <span class="label">FUNDS &amp; INDICES</span>
-      </div>
-      <div class="ledger">
-        <div class="ledger-row ledger-head">
-          <span>TICKER</span>
-          <span>FUND</span>
-          <span>SHARES</span>
-          <span>NOTES</span>
+      <!-- 03. ETFs -->
+      <section class="section" id="etfs">
+        <div class="section-head">
+          <h2>03. ETFs</h2>
+          <span class="meta">FUNDS &amp; INDICES</span>
         </div>
-        <div class="ledger-row">
-          <span>—</span>
-          <span>Add ETF</span>
-          <span>0</span>
-          <span>Update in index.html</span>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>TICKER</th>
+                <th>FUND</th>
+                <th>SHARES</th>
+                <th>NOTES</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>—</td>
+                <td>Add ETF position</td>
+                <td>0</td>
+                <td>Edit in index.html</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 04. Crypto -->
-    <section class="category" id="crypto">
-      <div class="section-head">
-        <h2>04. CRYPTO</h2>
-        <span class="label">DIGITAL ASSETS</span>
-      </div>
-      <div class="ledger">
-        <div class="ledger-row ledger-head">
-          <span>ASSET</span>
-          <span>CUSTODY</span>
-          <span>UNITS</span>
-          <span>NOTES</span>
+      <!-- 04. CRYPTO -->
+      <section class="section" id="crypto">
+        <div class="section-head">
+          <h2>04. CRYPTO</h2>
+          <span class="meta">DIGITAL ASSETS</span>
         </div>
-        <div class="ledger-row">
-          <span>—</span>
-          <span>Cold / Exchange</span>
-          <span>0</span>
-          <span>Update in index.html</span>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ASSET</th>
+                <th>CUSTODY</th>
+                <th>UNITS</th>
+                <th>NOTES</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>—</td>
+                <td>Cold storage / exchange</td>
+                <td>0</td>
+                <td>Edit in index.html</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 05. Minerals -->
-    <section class="category" id="minerals">
-      <div class="section-head">
-        <h2>05. MINERALS</h2>
-        <span class="label">COMMODITIES &amp; METALS</span>
-      </div>
-      <div class="ledger">
-        <div class="ledger-row ledger-head">
-          <span>ASSET</span>
-          <span>FORM</span>
-          <span>QTY / WT</span>
-          <span>NOTES</span>
+      <!-- 05. MINERALS -->
+      <section class="section" id="minerals">
+        <div class="section-head">
+          <h2>05. MINERALS</h2>
+          <span class="meta">METALS &amp; RIGHTS</span>
         </div>
-        <div class="ledger-row">
-          <span>—</span>
-          <span>Physical / Rights</span>
-          <span>0</span>
-          <span>Update in index.html</span>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ASSET</th>
+                <th>FORM</th>
+                <th>QTY / WT</th>
+                <th>NOTES</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>—</td>
+                <td>Bullion / mineral rights</td>
+                <td>0</td>
+                <td>Edit in index.html</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 06. Reserves -->
-    <section class="category" id="reserves">
-      <div class="section-head">
-        <h2>06. RESERVES</h2>
-        <span class="label">LIQUID CAPITAL</span>
-      </div>
-      <div class="ledger">
-        <div class="ledger-row ledger-head">
-          <span>ACCOUNT</span>
-          <span>PURPOSE</span>
-          <span>TARGET</span>
-          <span>STATUS</span>
+      <!-- 06. RESERVES -->
+      <section class="section" id="reserves">
+        <div class="section-head">
+          <h2>06. RESERVES</h2>
+          <span class="meta">LIQUID CAPITAL</span>
         </div>
-        <div class="ledger-row">
-          <span>OPERATING</span>
-          <span>Property Maintenance</span>
-          <span>—</span>
-          <span>ACTIVE</span>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ACCOUNT</th>
+                <th>PURPOSE</th>
+                <th>TARGET</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>OPERATING</td>
+                <td>Property maintenance &amp; taxes</td>
+                <td>—</td>
+                <td>ACTIVE</td>
+              </tr>
+              <tr>
+                <td>ACQUISITION</td>
+                <td>Properties 03 &amp; 04</td>
+                <td>—</td>
+                <td>COMING SOON</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <div class="ledger-row">
-          <span>ACQUISITION</span>
-          <span>Properties 03 &amp; 04</span>
-          <span>—</span>
-          <span>BUILDING</span>
-        </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <footer>
-      <span>PORTFOLIO LEDGER</span>
-      <span>LOCAL BROWSER STORAGE ACTIVE FOR PROPERTY NOTES</span>
+    <footer class="footer">
+      <span>CAPITAL &amp; ASSETS</span>
+      <span>NOTES SAVE LOCALLY IN BROWSER</span>
     </footer>
   </div>
 
@@ -161,95 +192,88 @@
     const properties = [
       {
         id: "mke-01",
-        index: "P-01",
-        name: "MILWAUKEE",
+        code: "P-01",
+        title: "MILWAUKEE",
         location: "MILWAUKEE, WI",
         status: "ACTIVE",
-        estValue: "—",
-        monthlyRent: "—",
-        placeholder: "Enter tenant, mortgage, tax, or maintenance notes..."
+        valuation: "—",
+        rent: "—",
+        placeholder: "Mortgage, lease, tax, maintenance..."
       },
       {
         id: "bk-01",
-        index: "P-02",
-        name: "BROOKLYN",
+        code: "P-02",
+        title: "BROOKLYN",
         location: "BROOKLYN, NY",
         status: "ACTIVE",
-        estValue: "—",
-        monthlyRent: "—",
-        placeholder: "Enter HOA/co-op, lease, or tax notes..."
+        valuation: "—",
+        rent: "—",
+        placeholder: "Co-op/HOA, lease, tax, maintenance..."
       },
       {
         id: "tbd-03",
-        index: "P-03",
-        name: "COMING SOON",
+        code: "P-03",
+        title: "COMING SOON",
         location: "LOCATION TBD",
-        status: "PENDING",
-        estValue: "—",
-        monthlyRent: "—",
-        placeholder: "Target market, budget, and acquisition notes..."
+        status: "COMING SOON",
+        valuation: "—",
+        rent: "—",
+        placeholder: "Target market, budget, underwriting..."
       },
       {
         id: "tbd-04",
-        index: "P-04",
-        name: "COMING SOON",
+        code: "P-04",
+        title: "COMING SOON",
         location: "LOCATION TBD",
-        status: "PENDING",
-        estValue: "—",
-        monthlyRent: "—",
-        placeholder: "Target market, budget, and acquisition notes..."
+        status: "COMING SOON",
+        valuation: "—",
+        rent: "—",
+        placeholder: "Target market, budget, underwriting..."
       }
     ];
 
     const grid = document.getElementById("propertyGrid");
-    const saveStatus = document.getElementById("saveStatus");
-    let statusTimer;
+    const statusEl = document.getElementById("saveStatus");
+    let timer;
 
-    function showSaved() {
-      saveStatus.classList.add("visible");
-      clearTimeout(statusTimer);
-      statusTimer = setTimeout(() => {
-        saveStatus.classList.remove("visible");
-      }, 1600);
+    function flashSaved() {
+      statusEl.classList.add("is-visible");
+      clearTimeout(timer);
+      timer = setTimeout(() => statusEl.classList.remove("is-visible"), 1500);
     }
 
     properties.forEach((prop) => {
-      const savedNote = localStorage.getItem(`note_${prop.id}`) || "";
+      const saved = localStorage.getItem("prop_note_" + prop.id) || "";
       const card = document.createElement("article");
-      card.className = `property-card ${prop.status === "PENDING" ? "pending" : ""}`;
+      card.className = "prop-card" + (prop.status !== "ACTIVE" ? " is-pending" : "");
 
       card.innerHTML = `
-        <div class="card-meta">
-          <span class="label">${prop.index}</span>
-          <span class="label">${prop.status}</span>
+        <div class="prop-top">
+          <span class="meta">${prop.code}</span>
+          <span class="meta">${prop.status}</span>
         </div>
-        <h3>${prop.name}</h3>
-        <div class="location">${prop.location}</div>
-
-        <div class="metrics">
+        <h3 class="prop-title">${prop.title}</h3>
+        <div class="prop-loc">${prop.location}</div>
+        <dl class="prop-metrics">
           <div>
-            <span class="label">VALUATION</span>
-            <div class="metric-val">${prop.estValue}</div>
+            <dt class="meta">VALUATION</dt>
+            <dd>${prop.valuation}</dd>
           </div>
           <div>
-            <span class="label">MONTHLY RENT</span>
-            <div class="metric-val">${prop.monthlyRent}</div>
+            <dt class="meta">MONTHLY RENT</dt>
+            <dd>${prop.rent}</dd>
           </div>
-        </div>
-
-        <div class="notes">
-          <label for="note_${prop.id}" class="label">NOTES</label>
-          <textarea
-            id="note_${prop.id}"
-            placeholder="${prop.placeholder}"
-          >${savedNote}</textarea>
+        </dl>
+        <div class="prop-notes">
+          <label class="meta" for="note_${prop.id}">NOTES</label>
+          <textarea id="note_${prop.id}" placeholder="${prop.placeholder}">${saved}</textarea>
         </div>
       `;
 
-      const textarea = card.querySelector("textarea");
-      textarea.addEventListener("input", (e) => {
-        localStorage.setItem(`note_${prop.id}`, e.target.value);
-        showSaved();
+      const area = card.querySelector("textarea");
+      area.addEventListener("input", (e) => {
+        localStorage.setItem("prop_note_" + prop.id, e.target.value);
+        flashSaved();
       });
 
       grid.appendChild(card);
